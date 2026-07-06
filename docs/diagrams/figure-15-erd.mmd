@@ -1,0 +1,69 @@
+erDiagram
+    USERS ||--o{ DONATIONS : "makes"
+    USERS ||--o{ DEPOSITS : "funds"
+    USERS ||--o{ PAYMENTS : "owns"
+    USERS ||--o{ PAYMENTMETHODS : "saves"
+    USERS |o--o| PAYMENTMETHODS : "prefers (default)"
+    PAYMENTMETHODS |o--o{ DONATIONS : "pays"
+
+    USERS {
+        ObjectId _id PK
+        string name
+        string email UK
+        string phone
+        string password "bcrypt hash"
+        number walletBalance
+        number totalDonated
+        ObjectId preferredPaymentMethod FK
+        boolean isAdmin
+        string role
+        boolean isActive
+        date lastLogin
+        date createdAt
+    }
+    DONATIONS {
+        ObjectId _id PK
+        ObjectId donorId FK
+        string category
+        number amount
+        ObjectId paymentMethodId FK
+        string status
+        string transactionId
+        string notes
+        date donatedAt
+    }
+    DEPOSITS {
+        ObjectId _id PK
+        ObjectId userId FK
+        string method
+        number amount
+        string reference
+        string cardLast4
+        string status
+        string transactionId
+        mixed paymentGatewayResponse
+        date depositedAt
+    }
+    PAYMENTS {
+        ObjectId _id PK
+        ObjectId userId FK
+        string transactionId UK
+        number amount
+        string currency
+        string status
+        string type
+        string paymentMethod
+        mixed gatewayResponse
+        date createdAt
+    }
+    PAYMENTMETHODS {
+        ObjectId _id PK
+        ObjectId userId FK
+        string type
+        string label
+        boolean isDefault
+        object cardDetails
+        object walletDetails
+        object bankDetails
+        boolean isActive
+    }

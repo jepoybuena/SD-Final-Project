@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DonateHub | Donation Complete</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .success-icon { color: #277c2d; font-size: 4rem; }
+    .receipt { background: var(--surface); padding: 24px; border-radius: 16px; margin: 24px 0; }
+    .receipt-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .receipt-row:last-child { border: none; }
+  </style>
+  <link rel="icon" href="assets/images/donatehublogo.png">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="logo-block">
+        <img src="assets/images/donatehublogo.png" alt="DonateHub Logo" class="logo-mark" style="width: 64px; height: 64px; object-fit: contain; background: transparent; color: transparent; border-radius: 8px;">
+        <div><strong>DonateHub</strong><p>Kindness at scale</p></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link active" href="donate.html">Donate</a>
+        <a class="nav-link" href="deposit.html">Deposit</a>
+        <a class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <button id="logoutBtn" class="button button-secondary button-full">Log Out</button>
+    </aside>
+    <main class="content">
+      <section class="success-panel panel" style="margin: 0 auto;">
+        <div class="logo-mark success-icon" style="background: rgba(39, 124, 45, 0.1);">✓</div>
+        <p class="eyebrow">Donation Received</p>
+        <h1>Thank you for your donation!</h1>
+        <p>We deeply appreciate your generosity. Your donation has been processed successfully.</p>
+
+        <div class="receipt">
+          <h3>Transaction Details</h3>
+          <div class="receipt-row">
+            <span>Transaction ID</span>
+            <strong id="transactionId">-</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Category</span>
+            <strong id="category">-</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Amount Donated</span>
+            <strong id="amount">$0.00</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Status</span>
+            <strong id="status" style="color: #277c2d;">Completed</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Date</span>
+            <strong id="date">-</strong>
+          </div>
+        </div>
+
+        <p style="text-align: center; color: var(--muted); margin: 24px 0;">
+          A confirmation email has been sent to your registered email address.
+        </p>
+
+        <div class="quick-actions" style="justify-content:center; margin-top:24px;">
+          <a class="button button-primary" href="dashboard.html">Return to Dashboard</a>
+          <a class="button button-secondary" href="donate.html">Donate Again</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="js/donate-success.js"></script>
+</body>
+</html>
