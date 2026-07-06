@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DonateHub | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .loading-skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
+    @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .stat-badge {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+    }
+  </style>
+  <link rel="icon" href="assets/images/donatehublogo.png">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-block">
+        <img src="assets/images/donatehublogo.png" alt="DonateHub Logo" class="logo-mark" style="width: 64px; height: 64px; object-fit: contain; background: transparent; color: transparent; border-radius: 8px;">
+        <div><strong>DonateHub</strong><p>Kindness at scale</p></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="admin-menu.html" class="nav-link active">Dashboard</a>
+      </nav>
+      <a href="admin-login.html" class="button button-secondary button-full">Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Administration</p>
+          <h1>Admin Dashboard</h1>
+        </div>
+        <div class="profile-pill" style="background: rgba(201, 255, 122, 0.4); color: #345112;">All systems operational</div>
+      </header>
+
+      <!-- Quick Actions -->
+      <section class="panel hero-panel">
+        <div>
+          <p class="eyebrow">Quick Actions</p>
+          <h2>Manage the DonateHub Platform</h2>
+        </div>
+        <div class="quick-actions">
+          <a class="action-tile" href="donations.html">
+            <span class="action-icon">
+              <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="url(#donations-gradient)"/>
+                <path d="M20 22C20 19.7909 21.7909 18 24 18H40C42.2091 18 44 19.7909 44 22V42C44 44.2091 42.2091 46 40 46H24C21.7909 46 20 44.2091 20 42V22Z" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.95"/>
+                <path d="M26 26H38" stroke="#c9ff7a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M26 33H38" stroke="#c9ff7a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M26 40H34" stroke="#c9ff7a" stroke-width="2.4" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="donations-gradient" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" style="stop-color:#8cc63f;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#133b5c;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <strong>Donations</strong>
+          </a>
+          <a class="action-tile" href="analytics.html">
+            <span class="action-icon">
+              <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="url(#analytics-gradient)"/>
+                <path d="M18 42H46" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M22 38L28 30L34 34L42 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="38" r="2.5" fill="#c9ff7a"/>
+                <circle cx="28" cy="30" r="2.5" fill="#c9ff7a"/>
+                <circle cx="34" cy="34" r="2.5" fill="#c9ff7a"/>
+                <circle cx="42" cy="22" r="2.5" fill="#c9ff7a"/>
+                <defs>
+                  <linearGradient id="analytics-gradient" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#133b5c;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <strong>Analytics</strong>
+          </a>
+          <a class="action-tile" href="manage-users.html">
+            <span class="action-icon">
+              <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="url(#users-gradient)"/>
+                <circle cx="32" cy="24" r="8" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+                <path d="M16 48C16 38 24 36 32 36C40 36 48 38 48 48" stroke="#ffffff" stroke-width="2" fill="none"/>
+                <defs>
+                  <linearGradient id="users-gradient" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <strong>Manage Users</strong>
+          </a>
+        </div>
+      </section>
+
+      <!-- Stats Grid -->
+      <div class="card-grid dual-grid">
+        <section class="stat-card stat-badge panel">
+          <p>Total Users</p>
+          <h2 id="totalUsers" class="admin-stat-value">—</h2>
+        </section>
+        <section class="stat-card stat-badge panel">
+          <p>Active Donors</p>
+          <h2 id="activeDonors" class="admin-stat-value">—</h2>
+        </section>
+        <section class="stat-card stat-badge panel">
+          <p>Total Donations</p>
+          <h2 id="totalDonations" class="admin-stat-value">—</h2>
+        </section>
+        <section class="stat-card stat-badge panel">
+          <p>Total Deposits</p>
+          <h2 id="totalDeposits" class="admin-stat-value">—</h2>
+        </section>
+      </div>
+
+      <!-- System Info Section -->
+      <section class="panel">
+        <div style="margin-bottom: 16px;"><span class="eyebrow">System Info</span></div>
+        <h2>Platform Operations</h2>
+        <div class="activity-list">
+          <div class="activity-item" style="flex-direction: column; gap: 8px;">
+            <p><strong>Database:</strong> 1,847 active records</p>
+            <p><strong>Security:</strong> All checks passed ✓</p>
+            <p style="margin-top: 12px;">The admin panel provides complete control over the DonateHub platform. Monitor donations, manage user accounts, configure categories, and view comprehensive analytics. All changes are logged for audit purposes.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="js/admin-menu.js"></script>
+</body>
+</html>

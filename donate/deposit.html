@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DonateHub | Deposit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .category-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .category-option {
+      position: relative;
+      display: block;
+    }
+
+    .category-option input {
+      display: none;
+    }
+
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .category-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-strong);
+    }
+
+    .category-option input:checked + .category-card {
+      background: linear-gradient(135deg, rgba(201, 255, 122, 0.2), rgba(140, 198, 63, 0.1));
+      border-color: var(--primary-strong);
+      box-shadow: 0 0 0 3px rgba(201, 255, 122, 0.2);
+    }
+
+    .category-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(201, 255, 122, 0.3), rgba(201, 255, 122, 0.1));
+    }
+
+    .category-name {
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 1rem;
+    }
+
+    .category-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .loading { opacity: 0.6; pointer-events: none; }
+    .error { color: #e53e3e; margin: 12px 0; padding: 12px; background: #ffe4e4; border-radius: 8px; }
+  </style>
+  <link rel="icon" href="assets/images/donatehublogo.png">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="logo-block">
+        <img src="assets/images/donatehublogo.png" alt="DonateHub Logo" class="logo-mark" style="width: 64px; height: 64px; object-fit: contain; background: transparent; color: transparent; border-radius: 8px;">
+        <div><strong>DonateHub</strong><p>Kindness at scale</p></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="donate.html">Donate</a>
+        <a class="nav-link active" href="deposit.html">Deposit</a>
+        <a class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <button id="logoutBtn" class="button button-secondary button-full">Log Out</button>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Wallet</p>
+          <h1>Deposit Funds</h1>
+        </div>
+        <div><a class="text-link" href="dashboard.html">Return to Dashboard</a></div>
+      </header>
+
+      <section class="card-grid dual-grid">
+        <article class="panel stat-card">
+          <p>Current Balance</p>
+          <h3 id="walletBalance">$0.00</h3>
+        </article>
+        <article class="panel stat-card">
+          <p>Total Deposited</p>
+          <h3 id="totalDeposited">$0.00</h3>
+        </article>
+      </section>
+
+      <section class="panel">
+        <form id="depositForm" class="stack-form">
+          <h2>Add Funds to Wallet</h2>
+
+          <label>
+            <span>Deposit Amount (USD)</span>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" placeholder="50.00" required>
+          </label>
+
+          <label>
+            <span>Payment Method</span>
+            <div class="category-selector">
+              <!-- Card Method -->
+              <label class="category-option">
+                <input type="radio" name="method" value="card" required>
+                <div class="category-card">
+                  <div class="category-icon">
+                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="32" cy="32" r="28" fill="url(#card-gradient)"/>
+                      <rect x="16" y="22" width="32" height="20" rx="2" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+                      <line x1="16" y1="28" x2="48" y2="28" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+                      <defs>
+                        <radialGradient id="card-gradient" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                          <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+                        </radialGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <div class="category-name">Credit/Debit</div>
+                  <div class="category-desc">Visa, MasterCard</div>
+                </div>
+              </label>
+
+              <!-- E-Wallet Method -->
+              <label class="category-option">
+                <input type="radio" name="method" value="e-wallet">
+                <div class="category-card">
+                  <div class="category-icon">
+                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="32" cy="32" r="28" fill="url(#ewallet-gradient)"/>
+                      <path d="M22 24C22 24 18 28 18 34C18 40 22 44 32 44C42 44 46 40 46 34C46 28 42 24 42 24" fill="#ffffff" opacity="0.9"/>
+                      <circle cx="32" cy="34" r="4" fill="#c9ff7a"/>
+                      <defs>
+                        <radialGradient id="ewallet-gradient" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" style="stop-color:#8cc63f;stop-opacity:1" />
+                          <stop offset="100%" style="stop-color:#6b9b2d;stop-opacity:1" />
+                        </radialGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <div class="category-name">E-Wallet</div>
+                  <div class="category-desc">GCash, PayMaya</div>
+                </div>
+              </label>
+
+              <!-- Bank Method -->
+              <label class="category-option">
+                <input type="radio" name="method" value="bank-transfer">
+                <div class="category-card">
+                  <div class="category-icon">
+                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="32" cy="32" r="28" fill="url(#bank-gradient)"/>
+                      <path d="M32 18L18 28H46L32 18Z" fill="#ffffff" opacity="0.9"/>
+                      <rect x="22" y="30" width="4" height="12" fill="#ffffff" opacity="0.9"/>
+                      <rect x="30" y="30" width="4" height="12" fill="#ffffff" opacity="0.9"/>
+                      <rect x="38" y="30" width="4" height="12" fill="#ffffff" opacity="0.9"/>
+                      <rect x="18" y="44" width="28" height="2" fill="#ffffff" opacity="0.9"/>
+                      <defs>
+                        <radialGradient id="bank-gradient" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                          <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+                        </radialGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <div class="category-name">Bank Transfer</div>
+                  <div class="category-desc">Direct Deposit</div>
+                </div>
+              </label>
+            </div>
+          </label>
+          
+          <div id="message"></div>
+          <button type="submit" class="button button-primary" style="margin-top: 24px; width: 100%;">Continue to Review</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="js/deposit.js"></script>
+</body>
+</html>

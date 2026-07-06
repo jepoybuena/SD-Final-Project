@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DonateHub | Payment Methods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Radio Card Styles */
+    .category-option { position: relative; display: block; margin: 0; }
+    .category-option input { display: none; }
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .category-card:hover { border-color: var(--primary-strong); transform: translateY(-2px); }
+    .category-option input:checked + .category-card {
+      background: linear-gradient(135deg, rgba(201, 255, 122, 0.2), rgba(140, 198, 63, 0.1));
+      border-color: var(--primary-strong);
+      box-shadow: 0 0 0 3px rgba(201, 255, 122, 0.2);
+    }
+  </style>
+</head>
+<body class="app-body">
+  <main class="content">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Payments</p>
+        <h1>Manage Payment Methods</h1>
+      </div>
+      <div><a class="text-link" href="settings.html">Back to Settings</a></div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Saved Methods</h2>
+          <p id="methodsHint">Loading your methods...</p>
+        </div>
+        <button class="button button-secondary" type="button" id="useMockButton">Use mock samples</button>
+      </div>
+      <div id="methodsList" class="payment-method-list" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="panel" style="margin-top:18px;">
+      <div class="panel-heading">
+        <div>
+          <h2>Add a Payment Method</h2>
+        </div>
+      </div>
+
+      <div class="method-grid" id="methodTypeCards">
+        <button class="method-card is-active" type="button" data-type="card">
+          <strong>Credit / Debit Card</strong>
+          <span>Visa, MasterCard, Amex</span>
+        </button>
+        <button class="method-card" type="button" data-type="e-wallet">
+          <strong>E-Wallet</strong>
+          <span>GCash, PayMaya, Grab Pay</span>
+        </button>
+        <button class="method-card" type="button" data-type="bank-transfer">
+          <strong>Bank Transfer</strong>
+          <span>Direct bank deposit (2-3 days)</span>
+
+        </button>
+      </div>
+
+      <form class="stack-form" id="paymentMethodForm" style="margin-top:24px;">
+        <input type="hidden" id="methodType" value="card">
+
+        <label style="margin-bottom: 12px;">
+          <span>Provider</span>
+          <div id="providerSelect" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 10px;"></div>
+        </label>
+
+        <label>
+          <span>Label</span>
+          <input type="text" id="labelInput" name="label" placeholder="Visa Personal / GCash Main / BPI Deposit" required>
+        </label>
+
+        <div id="cardFields" class="stack-form nested-fields">
+          <label>
+            <span>Card number</span>
+            <input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" inputmode="numeric">
+          </label>
+          <div class="field-row">
+            <label>
+              <span>Expiry month</span>
+              <input type="number" id="expiryMonth" min="1" max="12" placeholder="09">
+            </label>
+            <label>
+              <span>Expiry year</span>
+              <input type="number" id="expiryYear" min="24" max="99" placeholder="28">
+            </label>
+          </div>
+        </div>
+
+        <div id="walletFields" class="stack-form nested-fields hidden">
+          <label>
+            <span>Wallet identifier</span>
+            <input type="text" id="walletIdentifier" placeholder="+63 918 989 8809 or username">
+          </label>
+        </div>
+
+        <div id="bankFields" class="stack-form nested-fields hidden">
+          <label>
+            <span>Account number</span>
+            <input type="text" id="accountNumber" placeholder="1234 5678 90">
+          </label>
+          <label>
+            <span>Account holder</span>
+            <input type="text" id="accountHolder" placeholder="Summer Gordonez">
+          </label>
+          <label>
+            <span>Bank name</span>
+            <input type="text" id="bankName" placeholder="BPI / BDO / Metrobank">
+          </label>
+        </div>
+
+        <p class="status-message" id="methodMessage" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Add Method</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="js/payment-methods.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor D as Donor
+    participant F as Frontend (donate.js)
+    participant A as API (Express Router)
+    participant M as Auth Middleware
+    participant C as DonationController
+    participant G as PaymentGateway
+    participant DB as MongoDB Atlas
+
+    D->>F: Select category, amount, confirm
+    F->>A: POST /api/donations (JWT, body)
+    A->>M: verify JWT
+    M-->>A: user attached to request
+    A->>C: createDonation()
+    C->>DB: insert Donation {status: pending}
+    DB-->>C: donation._id
+    C-->>F: 201 {donationId}
+    F->>A: POST /api/donations/process
+    A->>C: processDonationPayment()
+    C->>DB: check wallet balance (User)
+    C->>G: processPayment(details)
+    G-->>C: {success, transactionId}
+    C->>DB: update Donation {status: completed, transactionId}
+    C->>DB: debit walletBalance, credit totalDonated
+    C->>DB: insert Payment ledger record
+    C-->>F: 200 {status: completed}
+    F-->>D: Success screen + updated balance

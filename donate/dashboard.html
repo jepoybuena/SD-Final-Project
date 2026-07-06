@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DonateHub | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .loading-skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
+    @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .dashboard-page .content {
+      min-height: calc(100vh - 56px);
+      grid-template-rows: auto auto auto 1fr;
+      align-content: stretch;
+    }
+
+    .dashboard-page .content > :last-child {
+      min-height: 100%;
+    }
+  </style>
+  <link rel="icon" href="assets/images/donatehublogo.png">
+</head>
+<body class="app-body dashboard-page">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="logo-block">
+        <img src="assets/images/donatehublogo.png" alt="DonateHub Logo" class="logo-mark" style="width: 64px; height: 64px; object-fit: contain; background: transparent; color: transparent; border-radius: 8px;">
+        <div><strong>DonateHub</strong><p>Kindness at scale</p></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="donate.html">Donate</a>
+        <a class="nav-link" href="deposit.html">Deposit</a>
+        <a class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <button id="logoutBtn" class="button button-secondary button-full">Log Out</button>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Donation Dashboard</p>
+          <h1>Welcome back, <span id="userName">Donor</span></h1>
+        </div>
+        <div class="profile-pill" id="userEmail">loading...</div>
+      </header>
+
+      <section class="panel hero-panel">
+        <div>
+          <p class="eyebrow">Ready to make an impact?</p>
+          <h2>Choose what you want to do today.</h2>
+        </div>
+        <div class="quick-actions">
+          <a class="action-tile" href="donate.html">
+            <span class="action-icon">
+              <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="url(#donate-gradient)"/>
+                <path d="M32 16C32 16 24 24 24 32C24 38.627 27.582 44 32 44C36.418 44 40 38.627 40 32C40 24 32 16 32 16Z" fill="#ffffff" opacity="0.9"/>
+                <circle cx="32" cy="28" r="3" fill="#c9ff7a"/>
+                <defs>
+                  <linearGradient id="donate-gradient" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" style="stop-color:#8cc63f;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#c9ff7a;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <strong>Donate</strong>
+          </a>
+          <a class="action-tile" href="deposit.html">
+            <span class="action-icon">
+              <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="url(#wallet-gradient)"/>
+                <rect x="12" y="20" width="40" height="24" rx="3" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+                <rect x="12" y="28" width="40" height="3" fill="#ffffff" opacity="0.6"/>
+                <circle cx="48" cy="36" r="4" fill="#c9ff7a"/>
+                <defs>
+                  <linearGradient id="wallet-gradient" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" style="stop-color:#1f5883;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#133b5c;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <strong>Wallet</strong>
+          </a>
+          <a class="action-tile" href="settings.html">
+            <span class="action-icon">
+              <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="12" fill="url(#settings-gradient)"/>
+                <circle cx="32" cy="32" r="8" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+                <circle cx="32" cy="32" r="3" fill="#ffffff" opacity="0.9"/>
+                <circle cx="32" cy="16" r="2" fill="#ffffff" opacity="0.9"/>
+                <circle cx="44" cy="32" r="2" fill="#ffffff" opacity="0.9"/>
+                <circle cx="32" cy="48" r="2" fill="#ffffff" opacity="0.9"/>
+                <circle cx="20" cy="32" r="2" fill="#ffffff" opacity="0.9"/>
+                <defs>
+                  <linearGradient id="settings-gradient" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" style="stop-color:#c9ff7a;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#8cc63f;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <strong>Settings</strong>
+          </a>
+        </div>
+      </section>
+
+      <div class="card-grid dual-grid">
+        <section class="stat-card panel">
+          <p>Total Wallet Balance</p>
+          <h2 id="walletBalance">$0.00</h2>
+        </section>
+        <section class="stat-card panel">
+          <p>Total Donated</p>
+          <h2 id="totalDonated">$0.00</h2>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div style="margin-bottom: 16px;"><span class="eyebrow">Recent Activity</span></div>
+        <h2>Latest account actions</h2>
+        <div class="activity-list" id="activityList">
+          <div class="activity-item">
+            <div>
+              <strong>Account ready</strong>
+              <span>New accounts begin with a zero wallet balance.</span>
+            </div>
+            <span>Static mode</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/dashboard.js"></script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DonateHub | Donation Category</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .cause-hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .cause-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(140, 198, 63, 0.9), rgba(107, 155, 45, 0.9));
+      flex: 0 0 auto;
+    }
+    .cause-meta h2 { margin-bottom: 4px; }
+    .raised-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(201, 255, 122, 0.55);
+      color: #345112;
+      font-weight: 700;
+    }
+  </style>
+  <link rel="icon" href="assets/images/donatehublogo.png">
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="logo-block">
+        <img src="assets/images/donatehublogo.png" alt="DonateHub Logo" class="logo-mark" style="width: 64px; height: 64px; object-fit: contain; background: transparent; border-radius: 8px;">
+        <div><strong>DonateHub</strong><p>Kindness at scale</p></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link active" href="donate.html">Donate</a>
+        <a class="nav-link" href="deposit.html">Deposit</a>
+        <a class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <a class="button button-secondary button-full" href="login.html">Log Out</a>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Donation · Step 1 of 4</p>
+          <h1>Food Donation</h1>
+        </div>
+        <div><a class="text-link" href="dashboard.html">Return to Dashboard</a></div>
+      </header>
+
+      <section class="panel">
+        <div class="cause-hero">
+          <div class="cause-icon">
+            <svg viewBox="0 0 64 64" width="56" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 28C24 28 20 32 20 38C20 44 24 48 32 48C40 48 44 44 44 38C44 32 40 28 40 28" fill="#ffffff" opacity="0.95"/>
+              <circle cx="28" cy="36" r="2" fill="#c9ff7a"/>
+              <circle cx="36" cy="36" r="2" fill="#c9ff7a"/>
+              <path d="M28 42C30 42 34 42 36 42" stroke="#c9ff7a" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cause-meta">
+            <h2>Nourish lives in your community</h2>
+            <span class="raised-pill">Raised so far: $0.00</span>
+          </div>
+        </div>
+        <p>Provide meals, food packs, and nutrition support to vulnerable communities. Every dollar goes toward feeding families, supporting community kitchens, and delivering emergency food relief where it is needed most.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="donate-amount.html">Enter Donation Amount</a>
+          <a class="button button-secondary" href="donate.html">Choose Another Cause</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
