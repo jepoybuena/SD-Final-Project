@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipTime - About Us</title>
+    <link rel="stylesheet" href="about-style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            /* Fixed min-height and background setup to let you scroll through the barbers smoothly */
+            min-height: 100vh;
+            background: radial-gradient(circle, #505458 0%, #0F1011 100%) no-repeat fixed !important;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        /* STRIPS FLAT COLORS: Makes your main wrappers transparent to let the gradient shine through */
+        .about-container,
+        .scrollable-content,
+        main {
+            background: transparent !important;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        /* TEXT CLEANUP: Adjusts text elements so they are perfectly readable against the dark background */
+        .section-title, h2, h3, h4, .barber-name {
+            color: #FFFFFF !important;
+        }
+
+        .story-text, p {
+            color: #FFFFFF !important;
+        }
+
+        /* OPTIONAL: Gives your barber layout cards the matching luxury dark slate look */
+        .barber-card {
+            background: #1A1A1A !important;
+            border: 2px solid #333333 !important;
+            box-shadow: 4px 4px 0px #262626 !important;
+            border-radius: 16px;
+            padding: 15px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .barber-card:hover {
+            transform: translateY(-4px);
+            border-color: #D4A373 !important; /* Your signature hover accent */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="about-container">
+        
+        <div class="background-watermark">✂</div>
+
+        <header class="about-header">
+            <div class="header-left">
+                <div class="logo-circle-small">
+                    <img src="ClipTime.png.png" alt="ClipTime Logo" class="logo-img-small">
+                </div>
+            </div>
+            <nav class="header-right">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+        </header>
+
+        <main class="scrollable-content">
+            
+            <section class="shop-story-section">
+                <h2 class="section-title">Our Story</h2>
+                <p class="story-text">
+                    Welcome to <strong>ClipTime Barber Attendance</strong> hub. Founded as a modern solution for bustling barber shops, our kiosk system keeps timing sharp, schedules cleaner, and cuts seamless. We are dedicated to marrying classic craft with modern tracking utilities.
+                </p>
+            </section>
+
+            <hr class="section-divider">
+
+            <section class="team-section">
+                <h2 class="section-title">Meet Our Master Barbers</h2>
+                <div class="team-grid">
+                    
+                    <a href="#barber1" class="barber-card-link">
+                        <div class="barber-card">
+                            <div class="barber-pfp">
+                                <img src="josh.png" alt="George Miguel Rico" class="barber-img-src">
+                            </div>
+                            <h4 class="barber-name">George Miguel Rico</h4>
+                            <span class="barber-badge">Master</span>
+                        </div>
+                    </a>
+
+                    <a href="#barber2" class="barber-card-link">
+                        <div class="barber-card">
+                            <div class="barber-pfp">
+                                <img src="francis.png" alt="Francis Conje" class="barber-img-src">
+                            </div>
+                            <h4 class="barber-name">Francis Conje</h4>
+                            <span class="barber-badge">Colorist</span>
+                        </div>
+                    </a>
+
+                    <a href="#barber3" class="barber-card-link">
+                        <div class="barber-card">
+                            <div class="barber-pfp">
+                                <img src="dans.png" alt="Daniel Esguerra" class="barber-img-src">
+                            </div>
+                            <h4 class="barber-name">Daniel Esguerra</h4>
+                            <span class="barber-badge">Senior</span>
+                        </div>
+                    </a>
+
+                    <a href="#barber4" class="barber-card-link">
+                        <div class="barber-card">
+                            <div class="barber-pfp">
+                                <img src="dale,png.jpg" alt="Allan Dale Guanlao" class="barber-img-src">
+                            </div>
+                            <h4 class="barber-name">Allan Dale Guanlao</h4>
+                            <span class="barber-badge">Junior</span>
+                        </div>
+                    </a>
+
+                    <a href="#barber5" class="barber-card-link">
+                        <div class="barber-card">
+                            <div class="barber-pfp">
+                                <img src="jmc.png" alt="Josh Calleja" class="barber-img-src">
+                            </div>
+                            <h4 class="barber-name">Josh Calleja</h4>
+                            <span class="barber-badge">Stylist</span>
+                        </div>
+                    </a>
+
+                    <a href="#barber6" class="barber-card-link">
+                        <div class="barber-card">
+                            <div class="barber-pfp" style="display:flex; align-items:center; justify-content:center; background:#262626; border-radius:50%; font-weight:bold; color:#E2E2E2;">
+                                <img src="harvey.jpg" alt="Harvey Colada" class="barber-img-src" onerror="this.style.display='none'; this.parentNode.innerText='ME';">
+                            </div>
+                            <h4 class="barber-name">Harvey Colada</h4>
+                            <span class="barber-badge" style="background: #66BB6A !important; color: #111111;">Admin / 6th</span>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="barber1" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-barber-pfp">
+                <img src="josh.png" alt="George Miguel Rico" class="barber-img-src">
+            </div>
+            <h3>George Miguel Rico</h3>
+            <h5 class="modal-barber-title">Master Barber</h5>
+            <hr class="modal-divider">
+            <p class="modal-barber-bio">Specializes in vintage straight-razor shaves and classic pompadours. 8+ years of cutting edge precision.</p>
+            <small class="modal-barber-id">Employee ID: EMP-001</small>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <a href="#" class="modal-btn btn-confirm" style="text-decoration:none;">Close Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="barber2" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-barber-pfp">
+                <img src="francis.png" alt="Francis Conje" class="barber-img-src">
+            </div>
+            <h3>Francis Conje</h3>
+            <h5 class="modal-barber-title">Hair Colorist</h5>
+            <hr class="modal-divider">
+            <p class="modal-barber-bio">Expert in custom hair transformations, balayage, and vibrant creative tones.</p>
+            <small class="modal-barber-id">Employee ID: EMP-002</small>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <a href="#" class="modal-btn btn-confirm" style="text-decoration:none;">Close Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="barber3" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-barber-pfp">
+                <img src="dans.png" alt="Daniel Esguerra" class="barber-img-src">
+            </div>
+            <h3>Daniel Esguerra</h3>
+            <h5 class="modal-barber-title">Senior Barber</h5>
+            <hr class="modal-divider">
+            <p class="modal-barber-bio">The undisputed fade king of the shop. Sharp tapers, line-ups, and modern designs are his specialty.</p>
+            <small class="modal-barber-id">Employee ID: EMP-003</small>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <a href="#" class="modal-btn btn-confirm" style="text-decoration:none;">Close Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="barber4" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-barber-pfp">
+                <img src="dale,png.jpg" alt="Allan Dale Guanlao" class="barber-img-src">
+            </div>
+            <h3>Allan Dale Guanlao</h3>
+            <h5 class="modal-barber-title">Junior Barber</h5>
+            <hr class="modal-divider">
+            <p class="modal-barber-bio">An up-and-coming talent specializing in modern texturized crops, beard formatting, and precise line adjustments.</p>
+            <small class="modal-barber-id">Employee ID: EMP-004</small>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <a href="#" class="modal-btn btn-confirm" style="text-decoration:none;">Close Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="barber5" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-barber-pfp">
+                <img src="jmc.png" alt="Josh Calleja" class="barber-img-src">
+            </div>
+            <h3>Josh Calleja</h3>
+            <h5 class="modal-barber-title">Stylist Specialist</h5>
+            <hr class="modal-divider">
+            <p class="modal-barber-bio">Master of scissor-work, long layered flows, and precision fringe styling. Keeps the aesthetic sharp.</p>
+            <small class="modal-barber-id">Employee ID: EMP-005</small>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <a href="#" class="modal-btn btn-confirm" style="text-decoration:none;">Close Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="barber6" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-barber-pfp" style="display:flex; align-items:center; justify-content:center; background:#262626; border-radius:50%; font-weight:bold; color:#E2E2E2; font-size:24px; width:90px; height:90px; margin:0 auto 15px auto; border:2px solid #333;">
+                <img src="harvey.jpg" alt="Harvey Colada" class="barber-img-src" onerror="this.style.display='none'; this.parentNode.innerText='ME';">
+            </div>
+            <h3>My Profile</h3>
+            <h5 class="modal-barber-title" style="color: #66BB6A !important;">Core System Client / Admin</h5>
+            <hr class="modal-divider">
+            <p class="modal-barber-bio">Overseeing platform metrics tracking, layout architecture benchmarks, and system configurations directly from Chair 6.</p>
+            <small class="modal-barber-id">Client ID: CLT-006</small>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <a href="#" class="modal-btn btn-confirm" style="text-decoration:none;">Close Profile</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
