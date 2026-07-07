@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipTime - Manager Portal</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* CSS RESET & OVERRIDES TO FORCE A CENTERED METRIC LOCK BOX */
+       body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Dark metallic radial transition */
+    background: radial-gradient(circle, #505458 0%, #0F1011 100%);
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+        /* The background watermark scissors container */
+        .background-watermark {
+            position: absolute;
+            font-size: 380px;
+            color: #1A1A1A;   
+            opacity: 0.12;
+            pointer-events: none; 
+            z-index: 0;
+            user-select: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        /* FORCE CRADLE LAYOUT: This fixes the horizontal stretching */
+        .admin-security-card {
+            background: #E2E2E2; /* Matches your light gray palette */
+            border: 2px solid #1A1A1A;
+            border-radius: 30px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 420px; /* Locks it to a professional, vertical security terminal width */
+            box-shadow: 6px 6px 0px #1A1A1A; /* Premium signature shadow block */
+            z-index: 10;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .admin-badge-pill {
+            background: #1A1A1A;
+            color: #E2E2E2;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: #444444;
+            line-height: 1.5;
+            margin: 0 0 25px 0;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* Uniform vertical spacing between inputs */
+        }
+
+        /* Rounded input pills matching your master layout exactly */
+        .admin-input-pill {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #1A1A1A;
+            background: #FFF;
+            border-radius: 50px;
+            padding: 0 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1A1A1A;
+            box-sizing: border-box;
+            outline: none;
+            transition: background 0.2s ease;
+        }
+
+        .admin-input-pill:focus {
+            background: #F4F4F4;
+        }
+
+        /* Fixing the flat submission bar into a matching round button */
+        .admin-btn-submit {
+            width: 100%;
+            height: 50px;
+            background: #1A1A1A;
+            color: #E2E2E2;
+            border: 2px solid #1A1A1A;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+            box-shadow: 0px 4px 0px #8E8E8E;
+        }
+
+        .admin-btn-submit:hover {
+            background: #333333;
+            transform: translateY(-1px);
+        }
+
+        .admin-btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        .error-message {
+            color: #BA1A1A;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 5px 0 0 0;
+            display: none;
+        }
+
+        .footer-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1A1A1A;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid #1A1A1A;
+            padding-bottom: 2px;
+            transition: opacity 0.2s ease;
+        }
+
+        .footer-link:hover {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-watermark">✂</div>
+
+    <div class="admin-security-card">
+        
+        <div class="admin-badge-pill">Management Portal</div>
+        
+        <h2 class="login-title">Authorized Access</h2>
+        <p class="login-subtitle">Provide administrative security credentials to unlock attendance tracking metrics, logs, and schedules.</p>
+
+        <form method="get" onsubmit="this.action = 'admin-dashboard.html';" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+    
+    <div class="input-group" style="width: 100%; margin-bottom: 18px; position: relative;">
+        <input 
+            type="email" 
+            class="input-field" 
+            placeholder="Admin Email" 
+            required 
+            autocomplete="email"
+            pattern="(harveyadmin@cliptime\.com|francisadmin@cliptime\.com)"
+            title="Invalid admin username or password"
+            style="width: 100%; background: #E2E2E2; border: 2px solid #333333; border-radius: 30px; padding: 14px 20px; box-sizing: border-box; font-size: 14px; font-weight: 600; color: #1A1A1A; outline: none;"
+        >
+    </div>
+
+    <div class="input-group" style="width: 100%; margin-bottom: 25px; position: relative;">
+        <input 
+            type="password" 
+            class="input-field input-password" 
+            placeholder="Password" 
+            required
+            pattern="(admin1005|admin1006)"
+            title="Invalid admin username or password"
+            style="width: 100%; background: #E2E2E2; border: 2px solid #333333; border-radius: 30px; padding: 14px 20px; padding-right: 45px; box-sizing: border-box; font-size: 14px; font-weight: 600; color: #1A1A1A; outline: none;"
+        >
+        <div class="password-toggle-icon" style="position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: #1A1A1A; cursor: pointer; opacity: 0.7; display: flex; align-items: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </div>
+    </div>
+
+    <div class="actions-row" style="display: flex; width: 100%; margin-bottom: 20px;">
+        <button type="submit" style="width: 100%; padding: 13px 20px; border-radius: 30px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; border: 2px solid #333333; text-align: center; box-sizing: border-box; background: #1A1A1A; color: #E2E2E2; box-shadow: 3px 3px 0px #333333; display: inline-block;">
+            Admin Log in
+        </button>
+    </div>
+</form>
+
+<a href="index.html" class="management-footer-link" style="display: inline-block; font-size: 11px; font-weight: 700; color: #8E8E8E; text-decoration: underline; text-transform: uppercase; letter-spacing: 0.5px;">← Return to Barber Kiosk</a>
+    </div>
+
+    <script>
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            
+            const userField = document.getElementById('adminUser').value.trim();
+            const passField = document.getElementById('adminPass').value.trim();
+            const errorSlot = document.getElementById('errorSlot');
+
+            // Production mockup prototype security keys
+            const MOCK_ADMIN_USER = "admin";
+            const MOCK_ADMIN_PASS = "cliptime2026";
+
+            if (userField === MOCK_ADMIN_USER && passField === MOCK_ADMIN_PASS) {
+                errorSlot.style.display = "none";
+                window.location.href = "admin-dashboard.html";
+            } else {
+                errorSlot.style.display = "block";
+                document.getElementById('adminPass').value = "";
+            }
+        }
+    </script>
+</body>
+</html>

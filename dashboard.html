@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipTime - Record Attendance</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh; 
+            /* Added !important to force your luxury gradient over the external style sheet */
+            background: radial-gradient(circle, #505458 0%, #0F1011 100%) no-repeat fixed !important;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        /* FIXED: Strips away the solid light gray blocking box from your layout wrapper */
+        .dashboard-container, 
+        .dashboard-content,
+        main {
+            background: transparent !important;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        /* OPTIONAL: If you want your main data table card to pop cleanly against the dark background, 
+           we can make its individual container dark charcoal like the login page box */
+        .table-container {
+            background: #1A1A1A !important;
+            border: 2px solid #333333 !important;
+            box-shadow: 6px 6px 0px #262626 !important;
+            border-radius: 24px;
+            padding: 20px;
+        }
+
+        /* Ensuring text inside the dark table card stays highly legible */
+        .attendance-table th {
+            color: #E2E2E2 !important;
+        }
+        .attendance-table td {
+            color: #CCCCCC !important;
+        }
+
+        /* Adding a sleek yellow status style for late logs to match your premium palette */
+        .status-badge.late {
+            background-color: #D4A373; /* Smooth dark tan / warm gold */
+            color: #1A1A1A;
+            border: 1px solid #1A1A1A;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <div class="background-watermark">✂</div>
+
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-circle-small">
+                    <img src="ClipTime.png.png" alt="ClipTime Logo" class="logo-img-small">
+                </div>
+            </div>
+            <nav class="header-right">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+        </header>
+
+        <main class="dashboard-content">
+    
+            <a href="#attendanceModal" style="text-decoration: none; align-self: flex-start;">
+                <button class="table-title-pill" id="recordAttendanceBtn" style="cursor:pointer; border:none; outline:none;">
+                    Record Attendance / Change Status
+                </button>
+            </a>
+
+            <div class="table-container">
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <tr>
+                            <td>EMP-001</td>
+                            <td>George Miguel Rico</td>
+                            <td>Master Barber</td>
+                            <td>2026-05-18</td>
+                            <td>08:45 AM</td>
+                            <td><span class="status-badge in">Clocked In</span></td>
+                        </tr>
+                        <tr>
+                            <td>EMP-002</td>
+                            <td>Francis Conje</td>
+                            <td>Hair Colorist</td>
+                            <td>2026-05-18</td>
+                            <td>09:00 AM</td>
+                            <td><span class="status-badge in">Clocked In</span></td>
+                        </tr>
+                        <tr>
+                            <td>EMP-003</td>
+                            <td>Daniel Esguerra</td>
+                            <td>Senior Barber</td>
+                            <td>2026-05-18</td>
+                            <td>09:15 AM</td>
+                            <td><span class="status-badge out">Clocked Out</span></td>
+                        </tr>
+                        <tr>
+                            <td>EMP-004</td>
+                            <td>Allan Dale Guanlao</td>
+                            <td>Junior Barber</td>
+                            <td>2026-05-18</td>
+                            <td>09:30 AM</td>
+                            <td><span class="status-badge in">Clocked In</span></td>
+                        </tr>
+                        <tr>
+                            <td>EMP-005</td>
+                            <td>Josh Calleja</td>
+                            <td>Stylist Specialist</td>
+                            <td>2026-05-18</td>
+                            <td>10:02 AM</td>
+                            <td><span class="status-badge break">On Break</span></td>
+                        </tr>
+                        
+                        <tr id="newRow" class="simulated-row">
+                            <td id="targetID">EMP-006</td>
+                            <td id="targetName">Guest Barber (You)</td>
+                            <td>Stylist Specialist</td>
+                            <td id="targetDate">2026-05-18</td>
+                            <td id="targetTime">08:56 AM</td>
+                            <td><span id="targetStatus" class="status-badge in">Clocked In</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="attendanceModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Update Log Status</h3>
+            <hr class="modal-divider">
+            
+            <form action="dashboard.html#newRow" method="GET" class="modal-form">
+                
+                <div class="modal-input-group">
+                    <input type="text" name="empid" placeholder="Enter Employee ID (e.g., EMP-006)" required class="modal-pill-input">
+                    <input type="text" name="empname" placeholder="Enter Full Name" required class="modal-pill-input">
+                </div>
+
+                <div class="modal-input-group" style="margin-top: 10px;">
+                    <p class="modal-day" style="margin-bottom: 8px; text-align: left; font-size: 14px; font-weight: 600; color: #1A1A1A;">Select Action Type:</p>
+                    <select name="logstatus" required class="selector-pill" style="width: 100%; height: 45px; background: #E2E2E2; border: 2px solid #1A1A1A;">
+                        <option value="Clocked In">Clock In 🟢</option>
+                        <option value="On Break">Go on Break ☕</option>
+                        <option value="Clocked Out">Clock Out 🔴</option>
+                    </select>
+                </div>
+
+                <div class="datetime-display" style="margin-top: 15px;">
+                    <p class="modal-day" style="margin-bottom: 12px;">Select Log Timestamp</p>
+                    
+                    <div class="manual-date-grid">
+                        <select name="logmonth" required class="selector-pill">
+                            <option value="" disabled selected>Month</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+
+                        <select name="logday" required class="selector-pill">
+                            <option value="" disabled selected>Day</option>
+                            <option value="01">01</option><option value="02">02</option><option value="03">03</option>
+                            <option value="04">04</option><option value="05">05</option><option value="06">06</option>
+                            <option value="07">07</option><option value="08">08</option><option value="09">09</option>
+                            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                            <option value="13">13</option><option value="14">14</option><option value="15">15</option>
+                            <option value="16">16</option><option value="17">17</option><option value="18">18</option>
+                            <option value="19">19</option><option value="20">20</option><option value="21">21</option>
+                            <option value="22">22</option><option value="23">23</option><option value="24">24</option>
+                            <option value="25">25</option><option value="26">26</option><option value="27">27</option>
+                            <option value="28">28</option><option value="29">29</option><option value="30">30</option>
+                            <option value="31">31</option>
+                        </select>
+
+                        <select name="logyear" required class="selector-pill">
+                            <option value="" disabled selected>Year</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <input type="time" name="logtime" required class="modal-time-block">
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <a href="#" class="modal-btn btn-cancel" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">Cancel</a>
+                    <button type="submit" class="modal-btn btn-confirm">Submit Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let defaultID = "EMP-006";
+        let defaultName = "Guest Barber (You)";
+        let defaultDate = "2026-05-18";
+        let defaultTime = "08:56 AM";
+        let defaultStatus = "Clocked In";
+
+        if (localStorage.getItem('clipTime_empid')) defaultID = localStorage.getItem('clipTime_empid');
+        if (localStorage.getItem('clipTime_empname')) defaultName = localStorage.getItem('clipTime_empname');
+        if (localStorage.getItem('clipTime_logdate')) defaultDate = localStorage.getItem('clipTime_logdate');
+        if (localStorage.getItem('clipTime_logtime')) defaultTime = localStorage.getItem('clipTime_logtime');
+        if (localStorage.getItem('clipTime_logstatus')) defaultStatus = localStorage.getItem('clipTime_logstatus');
+
+        document.getElementById('targetID').innerText = defaultID;
+        document.getElementById('targetName').innerText = defaultName;
+        document.getElementById('targetDate').innerText = defaultDate;
+        document.getElementById('targetTime').innerText = defaultTime;
+        
+        const initialBadge = document.getElementById('targetStatus');
+        initialBadge.innerText = defaultStatus;
+        initialBadge.className = "status-badge";
+        if(defaultStatus === "Clocked In") initialBadge.classList.add('in');
+        if(defaultStatus === "Late Log") initialBadge.classList.add('late');
+        if(defaultStatus === "On Break") initialBadge.classList.add('break');
+        if(defaultStatus === "Clocked Out") initialBadge.classList.add('out');
+
+        const params = new URLSearchParams(window.location.search);
+        
+        if(params.has('barbername')) {
+            const regName = params.get('barbername');
+            document.getElementById('targetName').innerText = regName;
+            localStorage.setItem('clipTime_empname', regName);
+        }
+        
+        if(params.has('empid') && params.has('empname')) {
+            const currentID = params.get('empid');
+            const currentName = params.get('empname');
+            let baseStatus = params.get('logstatus');
+            let displayTime = params.get('logtime');
+            let formattedDate = "2026-05-18"; 
+            
+            if(displayTime) {
+                const [hours, minutes] = displayTime.split(':');
+                let h = parseInt(hours);
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                displayTime = `${String(h).padStart(2, '0')}:${minutes} ${ampm}`;
+                
+                if(baseStatus === "Clocked In") {
+                    if(parseInt(hours) > 9 || (parseInt(hours) === 9 && parseInt(minutes) > 0)) {
+                        baseStatus = "Late Log";
+                    }
+                }
+            }
+            
+            if(params.has('logmonth') && params.has('logday')) {
+                formattedDate = `2026-${params.get('logmonth').substring(0,3)}-${params.get('logday')}`;
+            }
+            
+            localStorage.setItem('clipTime_empid', currentID);
+            localStorage.setItem('clipTime_empname', currentName);
+            localStorage.setItem('clipTime_logtime', displayTime);
+            localStorage.setItem('clipTime_logdate', formattedDate);
+            localStorage.setItem('clipTime_logstatus', baseStatus);
+            
+            document.getElementById('targetID').innerText = currentID;
+            document.getElementById('targetName').innerText = currentName;
+            document.getElementById('targetTime').innerText = displayTime;
+            document.getElementById('targetDate').innerText = formattedDate;
+            
+            const liveBadge = document.getElementById('targetStatus');
+            liveBadge.innerText = baseStatus;
+            liveBadge.className = "status-badge"; 
+            if(baseStatus === "Clocked In") liveBadge.classList.add('in');
+            if(baseStatus === "Late Log") liveBadge.classList.add('late');
+            if(baseStatus === "On Break") liveBadge.classList.add('break');
+            if(baseStatus === "Clocked Out") liveBadge.classList.add('out');
+
+            setTimeout(() => {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }, 50);
+        }
+    </script>
+</body>
+</html>

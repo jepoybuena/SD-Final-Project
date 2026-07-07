@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipTime - Admin Dashboard</title>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, #505458 0%, #0F1011 100%);
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-watermark {
+            position: fixed;
+            font-size: 550px;
+            color: #1A1A1A;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .admin-workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .dashboard-scroll-viewport {
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        .profile-selection-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            background: #1A1A1A;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #333333;
+            box-shadow: 4px 4px 0px #333333;
+            box-sizing: border-box;
+        }
+
+        .profile-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 140px;
+            background: #1A1A1A;
+            border: 2px solid #333333;
+            border-radius: 16px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #8E8E8E;
+            text-align: center;
+        }
+        .profile-pill:hover {
+            border-color: #D4A373;
+            color: #E2E2E2;
+        }
+        .avatar-frame {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid #333333;
+            overflow: hidden;
+            background: #262626;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #E2E2E2;
+        }
+        .profile-title {
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .profile-meta {
+            font-size: 10px;
+            font-weight: 700;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .logout-btn-core {
+            transition: all 0.2s ease-in-out;
+        }
+        .logout-btn-core:hover {
+            background: #BA1A1A !important;
+            border-color: #BA1A1A !important;
+            color: #FFFFFF !important;
+            box-shadow: 2px 2px 0px #333333 !important;
+            transform: translate(2px, 2px);
+        }
+
+        .analytics-gateway-btn {
+            display: inline-flex; 
+            align-items: center; 
+            gap: 10px; 
+            background: #221C16; 
+            border: 2px solid #D4A373; 
+            border-radius: 12px; 
+            padding: 10px 18px; 
+            color: #D4A373; 
+            text-decoration: none; 
+            font-size: 11px; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            box-shadow: 4px 4px 0px #1A1A1A; 
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .analytics-gateway-btn:hover {
+            background: #D4A373;
+            color: #1A1A1A;
+            box-shadow: 2px 2px 0px #1A1A1A;
+            transform: translate(2px, 2px);
+        }
+
+        /* Profile Selection Drivers */
+        #barber-george:checked ~ .dashboard-scroll-viewport label[for="barber-george"],
+        #barber-francis:checked ~ .dashboard-scroll-viewport label[for="barber-francis"],
+        #barber-daniel:checked ~ .dashboard-scroll-viewport label[for="barber-daniel"],
+        #barber-allan:checked ~ .dashboard-scroll-viewport label[for="barber-allan"],
+        #barber-josh:checked ~ .dashboard-scroll-viewport label[for="barber-josh"] { 
+            border-color: #D4A373; 
+            color: #E2E2E2; 
+            background: #221C16; 
+            box-shadow: 4px 4px 0px #D4A373; 
+        }
+
+        #barber-harvey:checked ~ .dashboard-scroll-viewport label[for="barber-harvey"] {
+            border-color: #66BB6A;
+            color: #E2E2E2;
+            background: #142216;
+            box-shadow: 4px 4px 0px #66BB6A;
+        }
+
+        /* Dynamic Panel Switching Engine */
+        .analytics-block { display: none !important; }
+
+        #barber-george:checked ~ .dashboard-scroll-viewport .data-george { display: block !important; }
+        #barber-francis:checked ~ .dashboard-scroll-viewport .data-francis { display: block !important; }
+        #barber-daniel:checked ~ .dashboard-scroll-viewport .data-daniel { display: block !important; }
+        #barber-allan:checked ~ .dashboard-scroll-viewport .data-allan { display: block !important; }
+        #barber-josh:checked ~ .dashboard-scroll-viewport .data-josh { display: block !important; }
+        #barber-harvey:checked ~ .dashboard-scroll-viewport .data-harvey { display: block !important; }
+
+        /* 12-Month Calendar Visibility Mapping */
+        .m-title, .m-days { display: none !important; }
+
+        #month-1:checked ~ .dashboard-scroll-viewport .title-jan, #month-1:checked ~ .dashboard-scroll-viewport .jan-days { display: block !important; }
+        #month-2:checked ~ .dashboard-scroll-viewport .title-feb, #month-2:checked ~ .dashboard-scroll-viewport .feb-days { display: block !important; }
+        #month-3:checked ~ .dashboard-scroll-viewport .title-mar, #month-3:checked ~ .dashboard-scroll-viewport .mar-days { display: block !important; }
+        #month-4:checked ~ .dashboard-scroll-viewport .title-apr, #month-4:checked ~ .dashboard-scroll-viewport .apr-days { display: block !important; }
+        #month-5:checked ~ .dashboard-scroll-viewport .title-may, #month-5:checked ~ .dashboard-scroll-viewport .may-days { display: block !important; }
+        #month-6:checked ~ .dashboard-scroll-viewport .title-jun, #month-6:checked ~ .dashboard-scroll-viewport .jun-days { display: block !important; }
+        #month-7:checked ~ .dashboard-scroll-viewport .title-jul, #month-7:checked ~ .dashboard-scroll-viewport .jul-days { display: block !important; }
+        #month-8:checked ~ .dashboard-scroll-viewport .title-aug, #month-8:checked ~ .dashboard-scroll-viewport .aug-days { display: block !important; }
+        #month-9:checked ~ .dashboard-scroll-viewport .title-sep, #month-9:checked ~ .dashboard-scroll-viewport .sep-days { display: block !important; }
+        #month-10:checked ~ .dashboard-scroll-viewport .title-oct, #month-10:checked ~ .dashboard-scroll-viewport .oct-days { display: block !important; }
+        #month-11:checked ~ .dashboard-scroll-viewport .title-nov, #month-11:checked ~ .dashboard-scroll-viewport .nov-days { display: block !important; }
+        #month-12:checked ~ .dashboard-scroll-viewport .title-dec, #month-12:checked ~ .dashboard-scroll-viewport .dec-days { display: block !important; }
+
+        #month-1:checked ~ .dashboard-scroll-viewport .jan-days, #month-2:checked ~ .dashboard-scroll-viewport .feb-days,
+        #month-3:checked ~ .dashboard-scroll-viewport .mar-days, #month-4:checked ~ .dashboard-scroll-viewport .apr-days,
+        #month-5:checked ~ .dashboard-scroll-viewport .may-days, #month-6:checked ~ .dashboard-scroll-viewport .jun-days,
+        #month-7:checked ~ .dashboard-scroll-viewport .jul-days, #month-8:checked ~ .dashboard-scroll-viewport .aug-days,
+        #month-9:checked ~ .dashboard-scroll-viewport .sep-days, #month-10:checked ~ .dashboard-scroll-viewport .oct-days,
+        #month-11:checked ~ .dashboard-scroll-viewport .nov-days, #month-12:checked ~ .dashboard-scroll-viewport .dec-days {
+            display: contents !important;
+        }
+
+        .cal-clickable-label {
+            color: #E2E2E2;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.15s ease;
+            margin: 0 auto;
+            user-select: none;
+        }
+        .cal-clickable-label:hover {
+            background: #333333;
+            color: #D4A373;
+        }
+
+        input[id^="date-"]:checked:not(#date-none) ~ .dashboard-scroll-viewport .clear-date-action {
+            display: flex !important;
+        }
+
+        #date-1:checked ~ .dashboard-scroll-viewport label[for="date-1"], #date-2:checked ~ .dashboard-scroll-viewport label[for="date-2"],
+        #date-3:checked ~ .dashboard-scroll-viewport label[for="date-3"], #date-4:checked ~ .dashboard-scroll-viewport label[for="date-4"],
+        #date-5:checked ~ .dashboard-scroll-viewport label[for="date-5"], #date-6:checked ~ .dashboard-scroll-viewport label[for="date-6"],
+        #date-7:checked ~ .dashboard-scroll-viewport label[for="date-7"], #date-8:checked ~ .dashboard-scroll-viewport label[for="date-8"],
+        #date-9:checked ~ .dashboard-scroll-viewport label[for="date-9"], #date-10:checked ~ .dashboard-scroll-viewport label[for="date-10"],
+        #date-11:checked ~ .dashboard-scroll-viewport label[for="date-11"], #date-12:checked ~ .dashboard-scroll-viewport label[for="date-12"],
+        #date-13:checked ~ .dashboard-scroll-viewport label[for="date-13"], #date-14:checked ~ .dashboard-scroll-viewport label[for="date-14"],
+        #date-15:checked ~ .dashboard-scroll-viewport label[for="date-15"], #date-16:checked ~ .dashboard-scroll-viewport label[for="date-16"],
+        #date-17:checked ~ .dashboard-scroll-viewport label[for="date-17"], #date-18:checked ~ .dashboard-scroll-viewport label[for="date-18"],
+        #date-19:checked ~ .dashboard-scroll-viewport label[for="date-19"], #date-20:checked ~ .dashboard-scroll-viewport label[for="date-20"],
+        #date-21:checked ~ .dashboard-scroll-viewport label[for="date-21"], #date-22:checked ~ .dashboard-scroll-viewport label[for="date-22"],
+        #date-23:checked ~ .dashboard-scroll-viewport label[for="date-23"], #date-24:checked ~ .dashboard-scroll-viewport label[for="date-24"],
+        #date-25:checked ~ .dashboard-scroll-viewport label[for="date-25"], #date-26:checked ~ .dashboard-scroll-viewport label[for="date-26"],
+        #date-27:checked ~ .dashboard-scroll-viewport label[for="date-27"], #date-28:checked ~ .dashboard-scroll-viewport label[for="date-28"],
+        #date-29:checked ~ .dashboard-scroll-viewport label[for="date-29"], #date-30:checked ~ .dashboard-scroll-viewport label[for="date-30"],
+        #date-31:checked ~ .dashboard-scroll-viewport label[for="date-31"] {
+            background: #D4A373 !important;
+            color: #1A1A1A !important;
+            font-weight: 900;
+        }
+
+        .dashboard-scroll-viewport::-webkit-scrollbar { width: 8px; }
+        .dashboard-scroll-viewport::-webkit-scrollbar-track { background: #111; }
+        .dashboard-scroll-viewport::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="background-watermark">✂</div>
+
+    <input type="radio" id="barber-george" name="barber-select" checked style="display: none;">
+    <input type="radio" id="barber-francis" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-daniel" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-allan" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-josh" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-harvey" name="barber-select" style="display: none;">
+
+    <input type="radio" id="month-1" name="month-select" style="display: none;">
+    <input type="radio" id="month-2" name="month-select" style="display: none;">
+    <input type="radio" id="month-3" name="month-select" style="display: none;">
+    <input type="radio" id="month-4" name="month-select" style="display: none;">
+    <input type="radio" id="month-5" name="month-select" checked style="display: none;">
+    <input type="radio" id="month-6" name="month-select" style="display: none;">
+    <input type="radio" id="month-7" name="month-select" style="display: none;">
+    <input type="radio" id="month-8" name="month-select" style="display: none;">
+    <input type="radio" id="month-9" name="month-select" style="display: none;">
+    <input type="radio" id="month-10" name="month-select" style="display: none;">
+    <input type="radio" id="month-11" name="month-select" style="display: none;">
+    <input type="radio" id="month-12" name="month-select" style="display: none;">
+
+    <input type="radio" id="date-none" name="date-select" checked style="display: none;">
+    <input type="radio" id="date-1" name="date-select" style="display: none;">
+    <input type="radio" id="date-2" name="date-select" style="display: none;">
+    <input type="radio" id="date-3" name="date-select" style="display: none;">
+    <input type="radio" id="date-4" name="date-select" style="display: none;">
+    <input type="radio" id="date-5" name="date-select" style="display: none;">
+    <input type="radio" id="date-6" name="date-select" style="display: none;">
+    <input type="radio" id="date-7" name="date-select" style="display: none;">
+    <input type="radio" id="date-8" name="date-select" style="display: none;">
+    <input type="radio" id="date-9" name="date-select" style="display: none;">
+    <input type="radio" id="date-10" name="date-select" style="display: none;">
+    <input type="radio" id="date-11" name="date-select" style="display: none;">
+    <input type="radio" id="date-12" name="date-select" style="display: none;">
+    <input type="radio" id="date-13" name="date-select" style="display: none;">
+    <input type="radio" id="date-14" name="date-select" style="display: none;">
+    <input type="radio" id="date-15" name="date-select" style="display: none;">
+    <input type="radio" id="date-16" name="date-select" style="display: none;">
+    <input type="radio" id="date-17" name="date-select" style="display: none;">
+    <input type="radio" id="date-18" name="date-select" style="display: none;">
+    <input type="radio" id="date-19" name="date-select" style="display: none;">
+    <input type="radio" id="date-20" name="date-select" style="display: none;">
+    <input type="radio" id="date-21" name="date-select" style="display: none;">
+    <input type="radio" id="date-22" name="date-select" style="display: none;">
+    <input type="radio" id="date-23" name="date-select" style="display: none;">
+    <input type="radio" id="date-24" name="date-select" style="display: none;">
+    <input type="radio" id="date-25" name="date-select" style="display: none;">
+    <input type="radio" id="date-26" name="date-select" style="display: none;">
+    <input type="radio" id="date-27" name="date-select" style="display: none;">
+    <input type="radio" id="date-28" name="date-select" style="display: none;">
+    <input type="radio" id="date-29" name="date-select" style="display: none;">
+    <input type="radio" id="date-30" name="date-select" style="display: none;">
+    <input type="radio" id="date-31" name="date-select" style="display: none;">
+
+    <div class="dashboard-scroll-viewport">
+        <div class="admin-workspace-wrapper">
+
+            <div class="admin-brand-banner" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 15px 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; background: #E2E2E2; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #E2E2E2; flex-shrink: 0;">
+                        <img src="ClipTime.png.png" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h1 style="margin: 0; font-size: 20px; font-weight: 900; color: #E2E2E2; letter-spacing: -0.5px; text-transform: uppercase; line-height: 1.2;">ClipTime Core</h1>
+                        <p style="margin: 0; font-size: 11px; font-weight: 700; color: #8E8E8E; text-transform: uppercase; letter-spacing: 1px;">Live Administrative Monitor Platform</p>
+                    </div>
+                </div>
+
+                <a href="index.html" class="logout-btn-core" style="display: flex; align-items: center; gap: 8px; background: #262626; border: 2px solid #333333; border-radius: 12px; padding: 10px 18px; color: #E2E2E2; text-decoration: none; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box;">
+                    <span>Log Out</span>
+                </a>
+            </div>
+
+            <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 15px 25px; color: #E2E2E2; margin-bottom: 25px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 4px 4px 0px #333333; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box;">
+                <span>📊 Real-Time Active Sessions Log Matrix Active</span>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <a href="analytics.html" class="analytics-gateway-btn">
+                        <span>Detailed Analytics Split ➔</span>
+                    </a>
+                    <label for="date-none" class="clear-date-action" style="display: none; background: #BA1A1A; color: #FFF; font-size: 10px; padding: 8px 12px; border-radius: 8px; cursor: pointer; border: 1px solid #333; font-weight: 800;">
+                        RESET DATE FILTER ✕
+                    </label>
+                </div>
+            </div>
+
+            <div class="profile-selection-bar">
+                <label for="barber-george" class="profile-pill">
+                    <div class="avatar-frame"><img src="josh.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='G';"></div>
+                    <div class="profile-title">George</div><div class="profile-meta">Chair 1</div>
+                </label>
+                <label for="barber-francis" class="profile-pill">
+                    <div class="avatar-frame"><img src="francis.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='F';"></div>
+                    <div class="profile-title">Francis</div><div class="profile-meta">Chair 2</div>
+                </label>
+                <label for="barber-daniel" class="profile-pill">
+                    <div class="avatar-frame"><img src="dans.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='D';"></div>
+                    <div class="profile-title">Daniel</div><div class="profile-meta">Chair 3</div>
+                </label>
+                <label for="barber-allan" class="profile-pill">
+                    <div class="avatar-frame"><img src="dale,png.jpg" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='A';"></div>
+                    <div class="profile-title">Allan</div><div class="profile-meta">Chair 4</div>
+                </label>
+                <label for="barber-josh" class="profile-pill">
+                    <div class="avatar-frame"><img src="jmc.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='J';"></div>
+                    <div class="profile-title">Josh</div><div class="profile-meta">Chair 5</div>
+                </label>
+                <label for="barber-harvey" class="profile-pill">
+                    <div class="avatar-frame" style="border-color: #4CAF50;"><img src="harvey.jpg" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='H';"></div>
+                    <div class="profile-title" style="color: #66BB6A;">Harvey</div><div class="profile-meta">Chair 6 / Admin</div>
+                </label>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 25px; width: 100%; box-sizing: border-box; align-items: start; margin-bottom: 25px;">
+                
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2; display: flex; flex-direction: column;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px dashed #333333; padding-bottom: 15px;">
+                        <h3 class="m-title title-jan" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">January 2026</h3>
+                        <h3 class="m-title title-feb" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">February 2026</h3>
+                        <h3 class="m-title title-mar" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">March 2026</h3>
+                        <h3 class="m-title title-apr" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">April 2026</h3>
+                        <h3 class="m-title title-may" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">May 2026</h3>
+                        <h3 class="m-title title-jun" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">June 2026</h3>
+                        <h3 class="m-title title-jul" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">July 2026</h3>
+                        <h3 class="m-title title-aug" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">August 2026</h3>
+                        <h3 class="m-title title-sep" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">September 2026</h3>
+                        <h3 class="m-title title-oct" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">October 2026</h3>
+                        <h3 class="m-title title-nov" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">November 2026</h3>
+                        <h3 class="m-title title-dec" style="margin: 0; font-size: 16px; font-weight: 800; color: #E2E2E2; text-transform: uppercase;">December 2026</h3>
+                        
+                        <div style="font-weight: 800; color: #D4A373; font-size: 18px; display: flex; gap: 12px; user-select: none;">
+                            <span class="m-title title-jan"><label for="month-12" style="cursor:pointer;">‹</label> <label for="month-2" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-feb"><label for="month-1" style="cursor:pointer;">‹</label> <label for="month-3" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-mar"><label for="month-2" style="cursor:pointer;">‹</label> <label for="month-4" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-apr"><label for="month-3" style="cursor:pointer;">‹</label> <label for="month-5" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-may"><label for="month-4" style="cursor:pointer;">‹</label> <label for="month-6" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-jun"><label for="month-5" style="cursor:pointer;">‹</label> <label for="month-7" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-jul"><label for="month-6" style="cursor:pointer;">‹</label> <label for="month-8" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-aug"><label for="month-7" style="cursor:pointer;">‹</label> <label for="month-9" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-sep"><label for="month-8" style="cursor:pointer;">‹</label> <label for="month-10" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-oct"><label for="month-9" style="cursor:pointer;">‹</label> <label for="month-11" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-nov"><label for="month-10" style="cursor:pointer;">‹</label> <label for="month-12" style="cursor:pointer;">›</label></span>
+                            <span class="m-title title-dec"><label for="month-11" style="cursor:pointer;">‹</label> <label for="month-1" style="cursor:pointer;">›</label></span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; font-weight: 700; color: #8E8E8E; text-transform: uppercase; row-gap: 18px; column-gap: 5px; align-items: center;">
+                        <div style="color: #BA1A1A;">Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                        
+                        <div class="m-days may-days">
+                            <div></div><div></div><div></div><div></div><div></div>
+                            <div><label for="date-1" class="cal-clickable-label">1</label></div>
+                            <div><label for="date-2" class="cal-clickable-label">2</label></div>
+                            <div><label for="date-3" class="cal-clickable-label">3</label></div>
+                            <div><label for="date-4" class="cal-clickable-label">4</label></div>
+                            <div><label for="date-5" class="cal-clickable-label">5</label></div>
+                            <div><label for="date-6" class="cal-clickable-label">6</label></div>
+                            <div><label for="date-7" class="cal-clickable-label">7</label></div>
+                            <div><label for="date-8" class="cal-clickable-label">8</label></div>
+                            <div><label for="date-9" class="cal-clickable-label">9</label></div>
+                            <div><label for="date-10" class="cal-clickable-label">10</label></div>
+                            <div><label for="date-11" class="cal-clickable-label">11</label></div>
+                            <div><label for="date-12" class="cal-clickable-label">12</label></div>
+                            <div><label for="date-13" class="cal-clickable-label">13</label></div>
+                            <div><label for="date-14" class="cal-clickable-label">14</label></div>
+                            <div><label for="date-15" class="cal-clickable-label">15</label></div>
+                            <div><label for="date-16" class="cal-clickable-label">16</label></div>
+                            <div><label for="date-17" class="cal-clickable-label">17</label></div>
+                            <div><label for="date-18" class="cal-clickable-label">18</label></div>
+                            <div><label for="date-19" class="cal-clickable-label">19</label></div>
+                            <div><label for="date-20" class="cal-clickable-label">20</label></div>
+                            <div><label for="date-21" class="cal-clickable-label">21</label></div>
+                            <div><label for="date-22" class="cal-clickable-label">22</label></div>
+                            <div><label for="date-23" class="cal-clickable-label">23</label></div>
+                            <div><label for="date-24" class="cal-clickable-label">24</label></div>
+                            <div><label for="date-25" class="cal-clickable-label">25</label></div>
+                            <div><label for="date-26" class="cal-clickable-label">26</label></div>
+                            <div><label for="date-27" class="cal-clickable-label">27</label></div>
+                            <div><label for="date-28" class="cal-clickable-label">28</label></div>
+                            <div><label for="date-29" class="cal-clickable-label">29</label></div>
+                            <div><label for="date-30" class="cal-clickable-label">30</label></div>
+                            <div><label for="date-31" class="cal-clickable-label">31</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    
+                    <div class="analytics-block data-george" style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2;">
+                        <h3 style="margin:0 0 20px 0; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color:#E2E2E2;">George Analytics</h3>
+                        <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">95%</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">312</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">91%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-block data-francis" style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2;">
+                        <h3 style="margin:0 0 20px 0; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color:#E2E2E2;">Francis Analytics</h3>
+                        <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">92%</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">245</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">89%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-block data-daniel" style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2;">
+                        <h3 style="margin:0 0 20px 0; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color:#E2E2E2;">Daniel Analytics</h3>
+                        <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">88%</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">198</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">84%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-block data-allan" style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2;">
+                        <h3 style="margin:0 0 20px 0; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color:#E2E2E2;">Allan Analytics</h3>
+                        <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">94%</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">276</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">93%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-block data-josh" style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2;">
+                        <h3 style="margin:0 0 20px 0; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color:#E2E2E2;">Josh Analytics</h3>
+                        <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#FFB300; font-size:16px; font-weight:900;">81%</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">143</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">76%</span></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-block data-harvey" style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2;">
+                        <h3 style="margin:0 0 20px 0; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color:#66BB6A;">Harvey Analytics</h3>
+                        <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">99%</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">421</span></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">97%</span></div>
+                        </div>
+                    </div>
+
+
+                    <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box; color: #E2E2E2;">
+                        <span style="font-size: 11px; font-weight: 800; color: #8E8E8E; text-transform: uppercase; letter-spacing: 1px;">Shop-Wide Metrics</span>
+                        
+                        <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: flex-end;">
+                            <div>
+                                <div style="font-size: 10px; font-weight: 700; color: #666; text-transform: uppercase;">Peak Traffic Hour</div>
+                                <div style="font-size: 32px; font-weight: 900; color: #FFF; margin-top: 5px;">3:00 PM</div>
+                            </div>
+                            <span style="background: #2D2219; color: #D4A373; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; border: 1px solid #D4A373;">STABLE</span>
+                        </div>
+
+                        <div style="display: flex; gap: 6px; align-items: flex-end; height: 35px; margin: 15px 0;">
+                            <div style="flex:1; height:15%; background:#262626; border-radius:3px;"></div>
+                            <div style="flex:1; height:40%; background:#262626; border-radius:3px;"></div>
+                            <div style="flex:1; height:100%; background:#D4A373; border-radius:3px;"></div>
+                            <div style="flex:1; height:65%; background:#262626; border-radius:3px;"></div>
+                            <div style="flex:1; height:10%; background:#262626; border-radius:3px;"></div>
+                        </div>
+
+                        <hr style="border: 0; border-top: 2px dashed #262626; margin: 20px 0;">
+
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 10px; font-weight: 700; color: #666; text-transform: uppercase;">Total Logs Processed</div>
+                                <div style="font-size: 32px; font-weight: 900; color: #FFF; margin-top: 5px;">4,826</div>
+                            </div>
+                            <span style="color: #66BB6A; font-size: 11px; font-weight: 800;">+1.2k MoM</span>
+                        </div>
+
+                        <div style="width:100%; height:6px; background:#262626; border-radius:10px; margin-top:15px; overflow:hidden;">
+                            <div style="width: 78%; height: 100%; background: #E2E2E2;"></div>
+                        </div>
+                        <div style="font-size: 9px; font-weight: 800; color: #555; margin-top: 6px; text-transform: uppercase;">System Allocation: 78% Capacity</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

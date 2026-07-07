@@ -1,0 +1,363 @@
+/* Base Style Syncing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #8E8E8E;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* MASTER DASHBOARD FRAME */
+.dashboard-container {
+    background-color: #8E8E8E;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background Watermark */
+.background-watermark {
+    position: absolute;
+    font-size: 550px;    /* Giant background footprint for widescreen layouts */
+    color: #1A1A1A;
+    opacity: 0.08;       /* Subtle but completely visible behind tables */
+    pointer-events: none;
+    z-index: 0;          /* Sits safely under log tables */
+    user-select: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+}
+
+/* Mobile Media Query: Keeps it readable and gorgeous on mobile kiosk viewports */
+@media (max-width: 768px) {
+    .background-watermark {
+        font-size: 280px; 
+        top: 55%;
+    }
+}
+/* Navigation Header Pill Bar */
+.dashboard-header {
+    background-color: #C5C5C5;
+    width: 96%;
+    margin: 20px auto 10px auto;
+    height: 80px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo-circle-small {
+    width: 55px;
+    height: 55px;
+    background-color: #FFF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.logo-img-small {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.header-right {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #1A1A1A;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.nav-link.active {
+    color: #4A4A4A;
+    border-bottom: 2px solid #1A1A1A;
+}
+
+/* MAIN DASHBOARD CONTENT BLOCK */
+.dashboard-content {
+    flex: 1;
+    padding: 30px 4%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Interactive Action Pill Button Trigger */
+.table-title-pill {
+    background-color: #C5C5C5;
+    color: #1A1A1A;
+    padding: 14px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.table-title-pill:hover {
+    background-color: #B5B5B5;
+    transform: scale(1.02);
+}
+
+/* Grid Table View Area Scroll Frame Container */
+.table-container {
+    flex: 1;
+    background-color: #C5C5C5;
+    border-radius: 24px;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border: 2px solid #1A1A1A;
+}
+
+/* Table Layout Settings */
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.attendance-table th, .attendance-table td {
+    padding: 16px 20px;
+    font-size: 15px;
+    color: #1A1A1A;
+}
+
+.attendance-table th {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #8E8E8E;
+}
+
+.attendance-table td {
+    border-bottom: 1px solid #E0E0E0;
+    font-weight: 500;
+}
+
+.attendance-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Badges Styling Rules */
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-badge.in { background-color: #D1E7DD; color: #0F5132; }
+.status-badge.out { background-color: #F8D7DA; color: #842029; }
+.status-badge.break { background-color: #FFF3CD; color: #664D03; }
+
+/* MODAL BACKGROUND BOX STYLING */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    
+    /* Crucial hiding rules */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+/* NATIVE ATTENDANCE POPUP TRIGGER */
+.modal-overlay:target {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.modal-box {
+    background-color: #C5C5C5;
+    width: 440px;
+    padding: 35px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    border: 2px solid #1A1A1A;
+}
+
+.modal-input-group { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+    margin-bottom: 20px; 
+}
+
+.modal-pill-input {
+    width: 100%; 
+    padding: 14px 20px; 
+    border-radius: 50px; 
+    border: 2px solid #8E8E8E;
+    background-color: #E0E0E0; 
+    font-size: 15px; 
+    font-weight: 600; 
+    text-align: center; 
+    outline: none;
+}
+
+.modal-pill-input:focus { 
+    border-color: #1A1A1A; 
+}
+
+.datetime-display { 
+    background: #8E8E8E; 
+    padding: 20px; 
+    border-radius: 14px; 
+    margin-bottom: 25px; 
+    color: #FFF; 
+}
+
+.modal-day { 
+    font-size: 15px; 
+    text-transform: uppercase; 
+    font-weight: 600; 
+    opacity: 0.8; 
+}
+
+.modal-date { 
+    font-size: 20px; 
+    font-weight: bold; 
+    margin: 5px 0; 
+}
+
+.modal-time { 
+    font-size: 30px; 
+    font-family: monospace; 
+    color: #1A1A1A; 
+    background: #E0E0E0; 
+    padding: 6px 14px; 
+    border-radius: 8px; 
+    display: inline-block; 
+    margin-top: 10px; 
+    font-weight: bold; 
+}
+
+.modal-actions { 
+    display: flex; 
+    gap: 15px; 
+    justify-content: center; 
+}
+
+.modal-btn { 
+    padding: 12px 28px; 
+    border-radius: 50px; 
+    border: none; 
+    font-size: 14px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+
+.btn-cancel { 
+    background-color: #E0E0E0; 
+    color: #1A1A1A; 
+}
+
+.btn-confirm { 
+    background-color: #1A1A1A; 
+    color: #FFF; 
+}
+
+/* Styling for the No-JS Time Selector Pill */
+.modal-time-picker {
+    font-size: 24px;
+    font-family: monospace;
+    color: #1A1A1A;
+    background-color: #E0E0E0;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    cursor: pointer;
+}
+
+.modal-time-picker::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.2); /* Adjusts icon contrast cleanly */
+}
+
+/* Layout grid to position Month, Day, Year side-by-side */
+.manual-date-grid {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Styled drop-down selectors */
+.selector-pill {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #E0E0E0;
+    color: #1A1A1A;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Time display layout block matching your font design style */
+.modal-time-block {
+    font-size: 24px;
+    font-family: 'Segoe UI', monospace;
+    color: #1A1A1A;
+    background-color: #E0E0E0;
+    padding: 8px 24px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Hide our simulated row completely on normal page view */
+.simulated-row {
+    display: none;
+    background-color: #D1E7DD !important; /* Highlights your new row with a nice success tint! */
+}
+
+/* NATIVE ENGINE: When the form submits and targets #newRow, instantly render it onto the list */
+.simulated-row:target {
+    display: table-row !important;
+}

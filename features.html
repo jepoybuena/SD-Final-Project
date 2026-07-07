@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipTime - System Features & Guide</title>
+    <link rel="stylesheet" href="features-style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            /* Fixed min-height and added fixed-position background for a fluid scroll */
+            min-height: 100vh;
+            background: radial-gradient(circle, #505458 0%, #0F1011 100%) no-repeat fixed !important;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        /* STRIPS FLAT BACKGROUNDS: Removes conflicting solid block backgrounds from layout containers */
+        .features-container,
+        .scrollable-features,
+        main {
+            background: transparent !important;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        /* TEXT CLARITY: Shifts titles and subtitles to crisp whites and light grays */
+        .main-title, h2, h3, .feature-card h3 {
+            color: #FFFFFF !important;
+        }
+
+        .main-subtitle, .feature-card p, p {
+            color: #CCCCCC !important;
+        }
+
+        /* CARD COSMETICS: Replaces generic background tiles with premium dark-charcoal panels */
+        .feature-card {
+            background: #1A1A1A !important;
+            border: 2px solid #333333 !important;
+            box-shadow: 6px 6px 0px #262626 !important;
+            border-radius: 24px;
+            padding: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* Hover interaction matching the design system rules */
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: #D4A373 !important; /* Elegant modern gold tint */
+        }
+
+        .card-divider {
+            border: 0;
+            height: 1px;
+            background: #333333 !important;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="features-container">
+        
+        <div class="background-watermark">✂</div>
+
+        <header class="features-header">
+            <div class="header-left">
+                <div class="logo-circle-small">
+                    <img src="ClipTime.png.png" alt="ClipTime Logo" class="logo-img-small">
+                </div>
+            </div>
+            <nav class="header-right">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="features.html" class="nav-link active">Features</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+        </header>
+
+        <main class="scrollable-features">
+            
+            <section class="intro-heading">
+                <h2 class="main-title">Kiosk Capabilities & Rules</h2>
+                <p class="main-subtitle">Everything you need to know about how ClipTime handles your shop shift logs securely.</p>
+            </section>
+
+            <div class="features-grid">
+                
+                <div class="feature-card">
+                    <div class="card-icon">📅</div>
+                    <h3>Shift Regulations</h3>
+                    <hr class="card-divider">
+                    <p>Clocking in prior to 09:00 AM records an on-time status. Daily attendance metrics are calculated linearly toward your final weekly shop payout ledger.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="card-icon">☕</div>
+                    <h3>Break Monitoring</h3>
+                    <hr class="card-divider">
+                    <p>Barbers are allotted up to 60 minutes of combined break logs per operational day. Toggling your status keeps room scheduling fluid for incoming walk-ins.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="card-icon">🔒</div>
+                    <h3>Tamper Proof Verification</h3>
+                    <hr class="card-divider">
+                    <p>All inputs require direct validation matches against the official master employee database profile to completely eliminate accidental clock-ins.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="card-icon">📊</div>
+                    <h3>Real-Time Syncing</h3>
+                    <hr class="card-divider">
+                    <p>Your logged timestamps instantly stream straight to the shop supervisor administrative database portal, compiling seamless calculations without paperwork.</p>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

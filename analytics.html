@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipTime - Detailed Analytics Split</title>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, #505458 0%, #0F1011 100%);
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-watermark {
+            position: fixed;
+            font-size: 550px;
+            color: #1A1A1A;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .admin-workspace-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .dashboard-scroll-viewport {
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        .profile-selection-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            background: #1A1A1A;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #333333;
+            box-shadow: 4px 4px 0px #333333;
+            box-sizing: border-box;
+        }
+
+        .profile-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 140px;
+            background: #1A1A1A;
+            border: 2px solid #333333;
+            border-radius: 16px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #8E8E8E;
+            text-align: center;
+        }
+        .profile-pill:hover {
+            border-color: #D4A373;
+            color: #E2E2E2;
+        }
+        .avatar-frame {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid #333333;
+            overflow: hidden;
+            background: #262626;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #E2E2E2;
+        }
+        .profile-title {
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .profile-meta {
+            font-size: 10px;
+            font-weight: 700;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .back-btn-core {
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #262626;
+            border: 2px solid #333333;
+            border-radius: 12px;
+            padding: 10px 18px;
+            color: #E2E2E2;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 4px 4px 0px #333333;
+            box-sizing: border-box;
+        }
+        .back-btn-core:hover {
+            background: #D4A373 !important;
+            border-color: #D4A373 !important;
+            color: #1A1A1A !important;
+            box-shadow: 2px 2px 0px #1A1A1A !important;
+            transform: translate(2px, 2px);
+        }
+
+        /* Profile Selection Drivers */
+        #barber-george:checked ~ .dashboard-scroll-viewport label[for="barber-george"],
+        #barber-francis:checked ~ .dashboard-scroll-viewport label[for="barber-francis"],
+        #barber-daniel:checked ~ .dashboard-scroll-viewport label[for="barber-daniel"],
+        #barber-allan:checked ~ .dashboard-scroll-viewport label[for="barber-allan"],
+        #barber-josh:checked ~ .dashboard-scroll-viewport label[for="barber-josh"] { 
+            border-color: #D4A373; 
+            color: #E2E2E2; 
+            background: #221C16; 
+            box-shadow: 4px 4px 0px #D4A373; 
+        }
+
+        #barber-harvey:checked ~ .dashboard-scroll-viewport label[for="barber-harvey"] {
+            border-color: #66BB6A;
+            color: #E2E2E2;
+            background: #142216;
+            box-shadow: 4px 4px 0px #66BB6A;
+        }
+
+        /* Dynamic Engine Switcher maps directly to CSS Display Grid Layout */
+        .analytics-extended-block { display: none !important; }
+
+        #barber-george:checked ~ .dashboard-scroll-viewport .data-ext-george { display: grid !important; }
+        #barber-francis:checked ~ .dashboard-scroll-viewport .data-ext-francis { display: grid !important; }
+        #barber-daniel:checked ~ .dashboard-scroll-viewport .data-ext-daniel { display: grid !important; }
+        #barber-allan:checked ~ .dashboard-scroll-viewport .data-ext-allan { display: grid !important; }
+        #barber-josh:checked ~ .dashboard-scroll-viewport .data-ext-josh { display: grid !important; }
+        #barber-harvey:checked ~ .dashboard-scroll-viewport .data-ext-harvey { display: grid !important; }
+
+        .dashboard-scroll-viewport::-webkit-scrollbar { width: 8px; }
+        .dashboard-scroll-viewport::-webkit-scrollbar-track { background: #111; }
+        .dashboard-scroll-viewport::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="background-watermark">📈</div>
+
+    <input type="radio" id="barber-george" name="barber-select" checked style="display: none;">
+    <input type="radio" id="barber-francis" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-daniel" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-allan" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-josh" name="barber-select" style="display: none;">
+    <input type="radio" id="barber-harvey" name="barber-select" style="display: none;">
+
+    <div class="dashboard-scroll-viewport">
+        <div class="admin-workspace-wrapper">
+
+            <div class="admin-brand-banner" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 15px 25px; box-shadow: 4px 4px 0px #333333; box-sizing: border-box;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; background: #E2E2E2; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #E2E2E2; flex-shrink: 0;">
+                        <img src="ClipTime.png.png" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h1 style="margin: 0; font-size: 20px; font-weight: 900; color: #E2E2E2; letter-spacing: -0.5px; text-transform: uppercase; line-height: 1.2;">Analytics Split Matrix</h1>
+                        <p style="margin: 0; font-size: 11px; font-weight: 700; color: #8E8E8E; text-transform: uppercase; letter-spacing: 1px;">Granular Performance Analytics Architecture</p>
+                    </div>
+                </div>
+
+                <a href="admin-dashboard.html" class="back-btn-core">
+                    <span>➔ Back to Dashboard</span>
+                </a>
+            </div>
+
+            <div class="profile-selection-bar">
+                <label for="barber-george" class="profile-pill">
+                    <div class="avatar-frame"><img src="josh.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='G';"></div>
+                    <div class="profile-title">George</div><div class="profile-meta">Chair 1</div>
+                </label>
+                <label for="barber-francis" class="profile-pill">
+                    <div class="avatar-frame"><img src="francis.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='F';"></div>
+                    <div class="profile-title">Francis</div><div class="profile-meta">Chair 2</div>
+                </label>
+                <label for="barber-daniel" class="profile-pill">
+                    <div class="avatar-frame"><img src="dans.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='D';"></div>
+                    <div class="profile-title">Daniel</div><div class="profile-meta">Chair 3</div>
+                </label>
+                <label for="barber-allan" class="profile-pill">
+                    <div class="avatar-frame"><img src="dale,png.jpg" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='A';"></div>
+                    <div class="profile-title">Allan</div><div class="profile-meta">Chair 4</div>
+                </label>
+                <label for="barber-josh" class="profile-pill">
+                    <div class="avatar-frame"><img src="jmc.png" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='J';"></div>
+                    <div class="profile-title">Josh</div><div class="profile-meta">Chair 5</div>
+                </label>
+                <label for="barber-harvey" class="profile-pill">
+                    <div class="avatar-frame" style="border-color: #4CAF50;"><img src="harvey.jpg" alt="" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentNode.innerText='H';"></div>
+                    <div class="profile-title" style="color: #66BB6A;">Harvey</div><div class="profile-meta">Chair 6 / Admin</div>
+                </label>
+            </div>
+
+            <div class="analytics-extended-block data-ext-george" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; color:#8E8E8E; letter-spacing:0.5px;">Core Performance</h3>
+                    <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700; margin-top:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">95%</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">312</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">91%</span></div>
+                    </div>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">George Production Metrics</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Daily Booking Performance Yield Data</p>
+                    <div style="font-size: 36px; font-weight:900; color:#D4A373; margin-top:25px;">$1,840.00</div>
+                    <span style="font-size:10px; color:#66BB6A; font-weight:800;">Estimated Revenue This Month</span>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Service Specialization</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Most Requested Booking Category Type</p>
+                    <div style="font-size: 26px; font-weight:900; color:#FFF; margin-top:28px; line-height:1.2;">Skin Fade + Beard</div>
+                    <span style="font-size:10px; color:#8E8E8E; font-weight:800;">64% Allocation Ratio</span>
+                </div>
+            </div>
+
+            <div class="analytics-extended-block data-ext-francis" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; color:#8E8E8E; letter-spacing:0.5px;">Core Performance</h3>
+                    <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700; margin-top:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">92%</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">245</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">89%</span></div>
+                    </div>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Francis Production Metrics</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Daily Booking Performance Yield Data</p>
+                    <div style="font-size: 36px; font-weight:900; color:#D4A373; margin-top:25px;">$1,420.00</div>
+                    <span style="font-size:10px; color:#66BB6A; font-weight:800;">Estimated Revenue This Month</span>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Service Specialization</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Most Requested Booking Category Type</p>
+                    <div style="font-size: 26px; font-weight:900; color:#FFF; margin-top:28px; line-height:1.2;">Classic Taper Cut</div>
+                    <span style="font-size:10px; color:#8E8E8E; font-weight:800;">52% Allocation Ratio</span>
+                </div>
+            </div>
+
+            <div class="analytics-extended-block data-ext-daniel" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; color:#8E8E8E; letter-spacing:0.5px;">Core Performance</h3>
+                    <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700; margin-top:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">88%</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">198</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">84%</span></div>
+                    </div>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Daniel Production Metrics</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Daily Booking Performance Yield Data</p>
+                    <div style="font-size: 36px; font-weight:900; color:#D4A373; margin-top:25px;">$1,190.00</div>
+                    <span style="font-size:10px; color:#66BB6A; font-weight:800;">Estimated Revenue This Month</span>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Service Specialization</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Most Requested Booking Category Type</p>
+                    <div style="font-size: 26px; font-weight:900; color:#FFF; margin-top:28px; line-height:1.2;">Buzz Cut Matrix</div>
+                    <span style="font-size:10px; color:#8E8E8E; font-weight:800;">48% Allocation Ratio</span>
+                </div>
+            </div>
+
+            <div class="analytics-extended-block data-ext-allan" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; color:#8E8E8E; letter-spacing:0.5px;">Core Performance</h3>
+                    <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700; margin-top:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">94%</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">276</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">93%</span></div>
+                    </div>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Allan Production Metrics</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Daily Booking Performance Yield Data</p>
+                    <div style="font-size: 36px; font-weight:900; color:#D4A373; margin-top:25px;">$1,690.00</div>
+                    <span style="font-size:10px; color:#66BB6A; font-weight:800;">Estimated Revenue This Month</span>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Service Specialization</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Most Requested Booking Category Type</p>
+                    <div style="font-size: 26px; font-weight:900; color:#FFF; margin-top:28px; line-height:1.2;">Scissors Crop Styling</div>
+                    <span style="font-size:10px; color:#8E8E8E; font-weight:800;">71% Allocation Ratio</span>
+                </div>
+            </div>
+
+            <div class="analytics-extended-block data-ext-josh" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; color:#8E8E8E; letter-spacing:0.5px;">Core Performance</h3>
+                    <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700; margin-top:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#FFB300; font-size:16px; font-weight:900;">81%</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">143</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">76%</span></div>
+                    </div>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Josh Production Metrics</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Daily Booking Performance Yield Data</p>
+                    <div style="font-size: 36px; font-weight:900; color:#D4A373; margin-top:25px;">$920.00</div>
+                    <span style="font-size:10px; color:#FFB300; font-weight:800;">Estimated Revenue This Month</span>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">Service Specialization</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Most Requested Booking Category Type</p>
+                    <div style="font-size: 26px; font-weight:900; color:#FFF; margin-top:28px; line-height:1.2;">Hot Towel Shave Clean</div>
+                    <span style="font-size:10px; color:#8E8E8E; font-weight:800;">39% Allocation Ratio</span>
+                </div>
+            </div>
+
+            <div class="analytics-extended-block data-ext-harvey" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2; border-color: #4CAF50;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; color:#66BB6A; letter-spacing:0.5px;">Core Performance</h3>
+                    <div style="display:flex; flex-direction:column; gap:16px; font-size:14px; font-weight:700; margin-top:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">On-Time Rate:</span> <span style="color:#66BB6A; font-size:16px; font-weight:900;">99%</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Completed Cuts This Month:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">421</span></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#8E8E8E;">Client Retention:</span> <span style="color:#FFF; font-size:16px; font-weight:900;">97%</span></div>
+                    </div>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2; border-color: #4CAF50;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px; color:#66BB6A;">Harvey Production Metrics</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Daily Booking Performance Yield Data</p>
+                    <div style="font-size: 36px; font-weight:900; color:#66BB6A; margin-top:25px;">$2,450.00</div>
+                    <span style="font-size:10px; color:#66BB6A; font-weight:800;">Estimated Revenue This Month</span>
+                </div>
+                <div style="background: #1A1A1A; border: 2px solid #333333; border-radius: 20px; padding: 25px; box-shadow: 4px 4px 0px #333333; color: #E2E2E2; border-color: #4CAF50;">
+                    <h3 style="margin: 0 0 20px 0; font-size:14px; text-transform:uppercase; letter-spacing:0.5px; color:#66BB6A;">Service Specialization</h3>
+                    <p style="color:#8E8E8E; font-size:12px;">Most Requested Booking Category Type</p>
+                    <div style="font-size: 26px; font-weight:900; color:#FFF; margin-top:28px; line-height:1.2;">Premium Executive Trim</div>
+                    <span style="font-size:10px; color:#66BB6A; font-weight:800;">82% Allocation Ratio</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
