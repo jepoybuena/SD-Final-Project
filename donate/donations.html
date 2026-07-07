@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DonateHub | Donations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .admin-shell {
+      padding: 32px;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .admin-shell header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .admin-panel {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    @media (max-width: 1080px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+
+    @media (max-width: 720px) {
+      .admin-shell { padding: 22px; }
+    }
+  </style>
+  <link rel="icon" href="assets/images/donatehublogo.png">
+</head>
+<body class="app-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="logo-block">
+        <img src="assets/images/donatehublogo.png" alt="DonateHub Logo" class="logo-mark" style="width: 64px; height: 64px; object-fit: contain; background: transparent; color: transparent; border-radius: 8px;">
+        <div><strong>DonateHub</strong><p>Kindness at scale</p></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="admin-menu.html" class="nav-link">Dashboard</a>
+      </nav>
+      <a href="admin-login.html" class="button button-secondary button-full">Log Out</a>
+    </aside>
+
+    <main class="admin-shell">
+      <header>
+        <div>
+          <p class="eyebrow">Administration</p>
+          <h1>Donations History</h1>
+        </div>
+        <div class="admin-toolbar">
+          <select id="statusFilter">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+          </select>
+          <button id="refreshBtn" class="button button-primary" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="admin-panel">
+        <div class="table-wrap">
+          <table class="admin-table" id="donationsTable">
+            <thead>
+              <tr><th>Donor</th><th>Category</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody><tr><td colspan="5">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="js/donations.js"></script>
+</body>
+</html>

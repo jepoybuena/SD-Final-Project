@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DonateHub | Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    body { font-family: "Outfit", sans-serif; }
+
+    .analytics-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .analytics-shell {
+      width: 100%;
+      padding: 32px;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .analytics-header,
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .analytics-header h1,
+    .section-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .period-picker {
+      display: grid;
+      gap: 8px;
+      justify-items: end;
+      min-width: 240px;
+    }
+
+    .period-picker label {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .period-picker input[type="month"] {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(19, 59, 92, 0.16);
+      background: rgba(245, 249, 251, 0.96);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .report-card,
+    .report-panel,
+    .graph-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .report-card {
+      padding: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .report-card strong {
+      font-size: 1.8rem;
+      color: var(--secondary);
+    }
+
+    .report-card span {
+      color: var(--muted);
+    }
+
+    .report-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .report-copy {
+      color: var(--muted);
+      max-width: 880px;
+    }
+
+    .mountain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .graph-card {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .graph-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .graph-topline strong {
+      color: var(--secondary);
+      font-size: 1.15rem;
+      text-transform: capitalize;
+    }
+
+    .graph-topline span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mountain-chart {
+      width: 100%;
+      height: 190px;
+      display: block;
+    }
+
+    .chart-axis {
+      stroke: rgba(19, 59, 92, 0.16);
+      stroke-width: 2;
+    }
+
+    .chart-area {
+      fill: var(--primary);
+      opacity: 0.25;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: var(--primary-strong);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-points circle {
+      fill: var(--secondary);
+      stroke: white;
+      stroke-width: 2;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-metric {
+      background: rgba(244, 248, 250, 0.95);
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .mini-metric strong {
+      font-size: 1.15rem;
+      color: var(--secondary);
+    }
+
+    .mini-metric span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    .report-table th,
+    .report-table td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .report-table th {
+      color: var(--secondary);
+      font-size: 0.92rem;
+    }
+
+    .sidebar .admin-status {
+      background: rgba(201, 255, 122, 0.4);
+      color: #345112;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    @media (max-width: 1080px) {
+      .analytics-layout { grid-template-columns: 1fr; }
+      .mountain-grid,
+      .report-grid,
+      .mini-metrics { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+
+    @media (max-width: 720px) {
+      .analytics-shell { padding: 22px; }
+    }
+  </style>
+  <link rel="icon" href="assets/images/donatehublogo.png">
+</head>
+<body class="app-body">
+  <div class="analytics-layout">
+    <aside class="sidebar">
+      <div class="logo-block">
+        <img src="assets/images/donatehublogo.png" alt="DonateHub Logo" class="logo-mark" style="width: 64px; height: 64px; object-fit: contain; background: transparent; color: transparent; border-radius: 8px;">
+        <div>
+          <strong>DonateHub</strong>
+          <p>Kindness at scale</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="admin-menu.html" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="admin-status">All systems operational ✓</div>
+      <a href="admin-login.html" class="button button-secondary button-full">Log Out</a>
+    </aside>
+
+    <main class="analytics-shell">
+      <header class="analytics-header">
+        <div>
+          <p class="eyebrow">Administration</p>
+          <h1 id="reportTitle">Monthly Analytics</h1>
+          <p class="report-copy" id="reportCopy">Platform-wide monthly reporting with per-category trend graphs, category totals, and quick operational context for the DonateHub admin team.</p>
+        </div>
+        <div class="period-picker">
+          <label for="reportPeriod">Select month and year</label>
+          <input id="reportPeriod" type="month">
+          <button id="refreshBtn" class="button button-primary" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="report-grid" aria-label="Monthly summary metrics">
+        <div class="report-card"><strong id="revenueValue">$52,400</strong><span id="revenueLabel">Revenue This Month</span></div>
+        <div class="report-card"><strong id="donationCountValue">1,245</strong><span id="donationLabel">Total Donations</span></div>
+        <div class="report-card"><strong id="activeUsersValue">382</strong><span id="activeUsersLabel">Active Users</span></div>
+        <div class="report-card"><strong id="avgDonationValue">$42</strong><span id="avgDonationLabel">Average Donation</span></div>
+      </section>
+
+      <section class="report-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Monthly Report</p>
+            <h2 id="overviewTitle">Platform Overview</h2>
+          </div>
+        </div>
+
+        <div class="mini-metrics">
+          <div class="mini-metric"><strong>+18%</strong><span>Revenue growth vs last month</span></div>
+          <div class="mini-metric"><strong>91%</strong><span>Donation completion rate</span></div>
+          <div class="mini-metric"><strong>24h</strong><span>Average processing turnaround</span></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Revenue</th>
+                <th>Donations</th>
+                <th>Month Trend</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody">
+              <!-- rows injected here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="report-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Graph Mountains</p>
+            <h2 id="graphTitle">Category Trends</h2>
+          </div>
+        </div>
+        <div class="mountain-grid" id="categoryGraphs">
+          <!-- graph cards injected here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>
