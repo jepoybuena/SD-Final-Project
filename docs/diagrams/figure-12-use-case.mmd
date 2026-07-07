@@ -1,0 +1,25 @@
+graph LR
+    Guest((Guest))
+    Donor((Donor))
+    Admin((Administrator))
+    GW((Payment Gateway))
+
+    Guest --> UC1[Register Account]
+    Guest --> UC2[Log In]
+    Admin --> UC3[Admin Log In]
+
+    Donor --> UC4[Manage Profile]
+    Donor --> UC5[Manage Payment Methods]
+    Donor --> UC6[Deposit to Wallet]
+    Donor --> UC7[Make Donation]
+    Donor --> UC8[View Histories & Stats]
+
+    UC6 -.include.-> UC9[Process Payment]
+    UC7 -.include.-> UC9
+    UC9 --- GW
+
+    Admin --> UC10[View Platform Stats]
+    Admin --> UC11[Manage Users]
+    Admin --> UC12[Oversee Donations]
+    Admin --> UC13[Generate Reports]
+    Admin --> UC14[View Analytics & Insights]

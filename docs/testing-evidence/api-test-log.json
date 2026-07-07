@@ -1,0 +1,884 @@
+{
+  "target": "https://donatehub-seven.vercel.app",
+  "executed": "2026-07-05T17:43:36.776Z",
+  "summary": "20/20 PASSED",
+  "log": [
+    {
+      "method": "GET",
+      "endpoint": "/api/health",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "status": "Backend is running",
+        "timestamp": "2026-07-05T17:43:03.475Z"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "requestBody": {
+        "name": "QA Donor",
+        "email": "qa.donor.1783273382120@donatehub-test.com",
+        "phone": "09171234567",
+        "password": "QaTestPass123"
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Registration successful",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGE5N2FhNDMyZTkxMzcxOTZjZWUxOCIsInJvbGUiOiJkb25vciIsImlhdCI6MTc4MzI3MzM4NiwiZXhwIjoxNzgzODc4MTg2fQ.X0Gd2qmL3TxjI2RrQWicg7Mr8PdXh4JFBXd63_jZsv8",
+        "user": {
+          "id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "role": "donor"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "requestBody": {
+        "name": "QA Donor",
+        "email": "qa.donor.1783273382120@donatehub-test.com",
+        "phone": "09171234567",
+        "password": "QaTestPass123"
+      },
+      "status": 400,
+      "response": {
+        "success": false,
+        "message": "Email already registered"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "requestBody": {
+        "name": "QA Short",
+        "email": "qa.short.1783273382120@donatehub-test.com",
+        "phone": "09171234567",
+        "password": "short"
+      },
+      "status": 400,
+      "response": {
+        "success": false,
+        "message": "Password must be at least 8 characters"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "requestBody": {
+        "email": "qa.donor.1783273382120@donatehub-test.com",
+        "password": "QaTestPass123"
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Login successful",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGE5N2FhNDMyZTkxMzcxOTZjZWUxOCIsInJvbGUiOiJkb25vciIsImlhdCI6MTc4MzI3MzM4OCwiZXhwIjoxNzgzODc4MTg4fQ.hLVzVLhDLQ7AW1h8Y1CvWPPdXxuRma4xAdle3k2YAGE",
+        "user": {
+          "id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "walletBalance": 0,
+          "role": "donor"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "requestBody": {
+        "email": "qa.donor.1783273382120@donatehub-test.com",
+        "password": "WrongPass999"
+      },
+      "status": 401,
+      "response": {
+        "success": false,
+        "message": "Invalid credentials"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/users/profile",
+      "requestBody": null,
+      "status": 401,
+      "response": {
+        "success": false,
+        "message": "No token provided. Please log in."
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/stats",
+      "requestBody": null,
+      "status": 403,
+      "response": {
+        "success": false,
+        "message": "Admin access required"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/users/payment-methods",
+      "requestBody": {
+        "type": "card",
+        "label": "QA Visa",
+        "cardNumber": "4111111111111111",
+        "expiryMonth": 12,
+        "expiryYear": 2030
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Payment method added successfully",
+        "paymentMethod": {
+          "userId": "6a4a97aa432e9137196cee18",
+          "type": "card",
+          "label": "QA Visa",
+          "isDefault": true,
+          "cardDetails": {
+            "last4": "1111",
+            "expiryMonth": 12,
+            "expiryYear": 2030,
+            "brand": "Visa"
+          },
+          "isActive": true,
+          "_id": "6a4a97ae432e9137196cee21",
+          "createdAt": "2026-07-05T17:43:10.819Z",
+          "updatedAt": "2026-07-05T17:43:10.819Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/users/payment-methods",
+      "requestBody": {
+        "type": "e-wallet",
+        "label": "QA GCash",
+        "identifier": "09171234567",
+        "provider": "GCash"
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Payment method added successfully",
+        "paymentMethod": {
+          "userId": "6a4a97aa432e9137196cee18",
+          "type": "e-wallet",
+          "label": "QA GCash",
+          "isDefault": false,
+          "walletDetails": {
+            "identifier": "09171234567",
+            "provider": "GCash"
+          },
+          "isActive": true,
+          "_id": "6a4a97b0432e9137196cee25",
+          "createdAt": "2026-07-05T17:43:12.025Z",
+          "updatedAt": "2026-07-05T17:43:12.025Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/users/payment-methods/6a4a97b0432e9137196cee25/default",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Default payment method updated",
+        "paymentMethod": {
+          "walletDetails": {
+            "identifier": "09171234567",
+            "provider": "GCash"
+          },
+          "_id": "6a4a97b0432e9137196cee25",
+          "userId": "6a4a97aa432e9137196cee18",
+          "type": "e-wallet",
+          "label": "QA GCash",
+          "isDefault": true,
+          "isActive": true,
+          "createdAt": "2026-07-05T17:43:12.025Z",
+          "updatedAt": "2026-07-05T17:43:13.164Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/users/payment-methods/6a4a97b0432e9137196cee25",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Payment method deleted",
+        "paymentMethod": {
+          "walletDetails": {
+            "identifier": "09171234567",
+            "provider": "GCash"
+          },
+          "_id": "6a4a97b0432e9137196cee25",
+          "userId": "6a4a97aa432e9137196cee18",
+          "type": "e-wallet",
+          "label": "QA GCash",
+          "isDefault": false,
+          "isActive": false,
+          "createdAt": "2026-07-05T17:43:12.025Z",
+          "updatedAt": "2026-07-05T17:43:14.079Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/deposits",
+      "requestBody": {
+        "method": "e-wallet",
+        "amount": 100,
+        "reference": "QA-TOPUP"
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Deposit created",
+        "deposit": {
+          "userId": "6a4a97aa432e9137196cee18",
+          "method": "e-wallet",
+          "amount": 100,
+          "reference": "QA-TOPUP",
+          "status": "pending",
+          "_id": "6a4a97b3432e9137196cee31",
+          "createdAt": "2026-07-05T17:43:15.225Z",
+          "updatedAt": "2026-07-05T17:43:15.225Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/deposits/process",
+      "requestBody": {
+        "depositId": "6a4a97b3432e9137196cee31",
+        "paymentDetails": {
+          "identifier": "09171234567",
+          "provider": "GCash"
+        }
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Deposit processed",
+        "deposit": {
+          "_id": "6a4a97b3432e9137196cee31",
+          "userId": "6a4a97aa432e9137196cee18",
+          "method": "e-wallet",
+          "amount": 100,
+          "reference": "QA-TOPUP",
+          "status": "completed",
+          "createdAt": "2026-07-05T17:43:15.225Z",
+          "updatedAt": "2026-07-05T17:43:16.980Z",
+          "__v": 0,
+          "transactionId": "TXN_1783273396178_0RSV3T665",
+          "paymentGatewayResponse": {
+            "success": true,
+            "transactionId": "TXN_1783273396178_0RSV3T665",
+            "status": "completed",
+            "amount": 100,
+            "currency": "USD",
+            "walletIdentifier": "*********67",
+            "provider": "GCash",
+            "timestamp": "2026-07-05T17:43:16.979Z",
+            "gatewayRef": "ewallet_1783273396979"
+          },
+          "depositedAt": "2026-07-05T17:43:16.979Z"
+        },
+        "paymentResponse": {
+          "success": true,
+          "transactionId": "TXN_1783273396178_0RSV3T665",
+          "status": "completed",
+          "amount": 100,
+          "currency": "USD",
+          "walletIdentifier": "*********67",
+          "provider": "GCash",
+          "timestamp": "2026-07-05T17:43:16.979Z",
+          "gatewayRef": "ewallet_1783273396979"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/users/profile",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "user": {
+          "_id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "phone": "09171234567",
+          "walletBalance": 100,
+          "totalDonated": 0,
+          "preferredPaymentMethod": null,
+          "isAdmin": false,
+          "role": "donor",
+          "isActive": true,
+          "createdAt": "2026-07-05T17:43:06.471Z",
+          "updatedAt": "2026-07-05T17:43:17.407Z",
+          "__v": 0,
+          "lastLogin": "2026-07-05T17:43:08.493Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/donations",
+      "requestBody": {
+        "category": "education",
+        "amount": 50,
+        "notes": "QA donation"
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Donation created",
+        "donation": {
+          "donorId": "6a4a97aa432e9137196cee18",
+          "category": "education",
+          "amount": 50,
+          "status": "pending",
+          "notes": "QA donation",
+          "_id": "6a4a97b6432e9137196cee3c",
+          "donatedAt": "2026-07-05T17:43:18.888Z",
+          "createdAt": "2026-07-05T17:43:18.888Z",
+          "updatedAt": "2026-07-05T17:43:18.888Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/donations/process",
+      "requestBody": {
+        "donationId": "6a4a97b6432e9137196cee3c",
+        "paymentDetails": {
+          "type": "wallet"
+        }
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Donation completed",
+        "donation": {
+          "_id": "6a4a97b6432e9137196cee3c",
+          "donorId": "6a4a97aa432e9137196cee18",
+          "category": "education",
+          "amount": 50,
+          "status": "completed",
+          "notes": "QA donation",
+          "donatedAt": "2026-07-05T17:43:18.888Z",
+          "createdAt": "2026-07-05T17:43:18.888Z",
+          "updatedAt": "2026-07-05T17:43:20.245Z",
+          "__v": 0,
+          "transactionId": "WAL_1783273400244_4TCZY1HR0"
+        },
+        "paymentResponse": {
+          "success": true,
+          "transactionId": "WAL_1783273400244_4TCZY1HR0",
+          "status": "completed",
+          "amount": 50
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/users/profile",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "user": {
+          "_id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "phone": "09171234567",
+          "walletBalance": 50,
+          "totalDonated": 50,
+          "preferredPaymentMethod": null,
+          "isAdmin": false,
+          "role": "donor",
+          "isActive": true,
+          "createdAt": "2026-07-05T17:43:06.471Z",
+          "updatedAt": "2026-07-05T17:43:20.670Z",
+          "__v": 0,
+          "lastLogin": "2026-07-05T17:43:08.493Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/donations",
+      "requestBody": {
+        "category": "food",
+        "amount": 500
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Donation created",
+        "donation": {
+          "donorId": "6a4a97aa432e9137196cee18",
+          "category": "food",
+          "amount": 500,
+          "status": "pending",
+          "_id": "6a4a97ba432e9137196cee49",
+          "donatedAt": "2026-07-05T17:43:22.075Z",
+          "createdAt": "2026-07-05T17:43:22.075Z",
+          "updatedAt": "2026-07-05T17:43:22.075Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/donations/process",
+      "requestBody": {
+        "donationId": "6a4a97ba432e9137196cee49",
+        "paymentDetails": {
+          "type": "wallet"
+        }
+      },
+      "status": 400,
+      "response": {
+        "success": false,
+        "message": "Insufficient wallet balance"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/users/profile",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "user": {
+          "_id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "phone": "09171234567",
+          "walletBalance": 50,
+          "totalDonated": 50,
+          "preferredPaymentMethod": null,
+          "isAdmin": false,
+          "role": "donor",
+          "isActive": true,
+          "createdAt": "2026-07-05T17:43:06.471Z",
+          "updatedAt": "2026-07-05T17:43:20.670Z",
+          "__v": 0,
+          "lastLogin": "2026-07-05T17:43:08.493Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/donations",
+      "requestBody": {
+        "category": "food",
+        "amount": 0
+      },
+      "status": 400,
+      "response": {
+        "success": false,
+        "message": "Minimum donation amount is $1"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/donations",
+      "requestBody": {
+        "category": "gaming",
+        "amount": 10
+      },
+      "status": 400,
+      "response": {
+        "success": false,
+        "message": "Error creating donation",
+        "error": "Donation validation failed: category: `gaming` is not a valid enum value for path `category`."
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/deposits",
+      "requestBody": {
+        "method": "card",
+        "amount": 25,
+        "cardLast4": "0002"
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Deposit created",
+        "deposit": {
+          "userId": "6a4a97aa432e9137196cee18",
+          "method": "card",
+          "amount": 25,
+          "cardLast4": "0002",
+          "status": "pending",
+          "_id": "6a4a97bd432e9137196cee54",
+          "createdAt": "2026-07-05T17:43:25.393Z",
+          "updatedAt": "2026-07-05T17:43:25.393Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/deposits/process",
+      "requestBody": {
+        "depositId": "6a4a97bd432e9137196cee54",
+        "paymentDetails": {
+          "cardNumber": "4000000000000002"
+        }
+      },
+      "status": 200,
+      "response": {
+        "success": false,
+        "message": "Deposit failed",
+        "deposit": {
+          "_id": "6a4a97bd432e9137196cee54",
+          "userId": "6a4a97aa432e9137196cee18",
+          "method": "card",
+          "amount": 25,
+          "cardLast4": "0002",
+          "status": "failed",
+          "createdAt": "2026-07-05T17:43:25.393Z",
+          "updatedAt": "2026-07-05T17:43:27.300Z",
+          "__v": 0
+        },
+        "paymentResponse": {
+          "success": false,
+          "transactionId": "TXN_1783273406299_FE5R37G1H",
+          "status": "failed",
+          "message": "Card declined. Invalid card number.",
+          "code": "CARD_DECLINED"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/users/profile",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "user": {
+          "_id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "phone": "09171234567",
+          "walletBalance": 50,
+          "totalDonated": 50,
+          "preferredPaymentMethod": null,
+          "isAdmin": false,
+          "role": "donor",
+          "isActive": true,
+          "createdAt": "2026-07-05T17:43:06.471Z",
+          "updatedAt": "2026-07-05T17:43:20.670Z",
+          "__v": 0,
+          "lastLogin": "2026-07-05T17:43:08.493Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/donations",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "count": 2,
+        "totalAmount": 50,
+        "donations": [
+          {
+            "_id": "6a4a97ba432e9137196cee49",
+            "donorId": "6a4a97aa432e9137196cee18",
+            "category": "food",
+            "amount": 500,
+            "status": "pending",
+            "donatedAt": "2026-07-05T17:43:22.075Z",
+            "createdAt": "2026-07-05T17:43:22.075Z",
+            "updatedAt": "2026-07-05T17:43:22.075Z",
+            "__v": 0
+          },
+          {
+            "_id": "6a4a97b6432e9137196cee3c",
+            "donorId": "6a4a97aa432e9137196cee18",
+            "category": "education",
+            "amount": 50,
+            "status": "completed",
+            "notes": "QA donation",
+            "donatedAt": "2026-07-05T17:43:18.888Z",
+            "createdAt": "2026-07-05T17:43:18.888Z",
+            "updatedAt": "2026-07-05T17:43:20.245Z",
+            "__v": 0,
+            "transactionId": "WAL_1783273400244_4TCZY1HR0"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/deposits",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "count": 2,
+        "totalDeposited": 100,
+        "deposits": [
+          {
+            "_id": "6a4a97bd432e9137196cee54",
+            "userId": "6a4a97aa432e9137196cee18",
+            "method": "card",
+            "amount": 25,
+            "cardLast4": "0002",
+            "status": "failed",
+            "createdAt": "2026-07-05T17:43:25.393Z",
+            "updatedAt": "2026-07-05T17:43:27.300Z",
+            "__v": 0
+          },
+          {
+            "_id": "6a4a97b3432e9137196cee31",
+            "userId": "6a4a97aa432e9137196cee18",
+            "method": "e-wallet",
+            "amount": 100,
+            "reference": "QA-TOPUP",
+            "status": "completed",
+            "createdAt": "2026-07-05T17:43:15.225Z",
+            "updatedAt": "2026-07-05T17:43:16.980Z",
+            "__v": 0,
+            "depositedAt": "2026-07-05T17:43:16.979Z",
+            "paymentGatewayResponse": {
+              "success": true,
+              "transactionId": "TXN_1783273396178_0RSV3T665",
+              "status": "completed",
+              "amount": 100,
+              "currency": "USD",
+              "walletIdentifier": "*********67",
+              "provider": "GCash",
+              "timestamp": "2026-07-05T17:43:16.979Z",
+              "gatewayRef": "ewallet_1783273396979"
+            },
+            "transactionId": "TXN_1783273396178_0RSV3T665"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/payments/history",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "count": 2,
+        "payments": [
+          {
+            "_id": "6a4a97b8432e9137196cee43",
+            "userId": "6a4a97aa432e9137196cee18",
+            "transactionId": "WAL_1783273400244_4TCZY1HR0",
+            "amount": 50,
+            "currency": "USD",
+            "status": "completed",
+            "type": "donation",
+            "paymentMethod": "wallet",
+            "gatewayResponse": {
+              "success": true,
+              "transactionId": "WAL_1783273400244_4TCZY1HR0",
+              "status": "completed",
+              "amount": 50
+            },
+            "createdAt": "2026-07-05T17:43:20.457Z",
+            "updatedAt": "2026-07-05T17:43:20.457Z",
+            "__v": 0
+          },
+          {
+            "_id": "6a4a97b5432e9137196cee36",
+            "userId": "6a4a97aa432e9137196cee18",
+            "transactionId": "TXN_1783273396178_0RSV3T665",
+            "amount": 100,
+            "currency": "USD",
+            "status": "completed",
+            "type": "deposit",
+            "paymentMethod": "e-wallet",
+            "gatewayResponse": {
+              "success": true,
+              "transactionId": "TXN_1783273396178_0RSV3T665",
+              "status": "completed",
+              "amount": 100,
+              "currency": "USD",
+              "walletIdentifier": "*********67",
+              "provider": "GCash",
+              "timestamp": "2026-07-05T17:43:16.979Z",
+              "gatewayRef": "ewallet_1783273396979"
+            },
+            "createdAt": "2026-07-05T17:43:17.193Z",
+            "updatedAt": "2026-07-05T17:43:17.193Z",
+            "__v": 0
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "requestBody": {
+        "name": "QA Admin",
+        "email": "qa.admin.1783273382120@donatehub-test.com",
+        "phone": "09179999999",
+        "password": "QaTestPass123"
+      },
+      "status": 201,
+      "response": {
+        "success": true,
+        "message": "Registration successful",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGE5N2MyNDMyZTkxMzcxOTZjZWU2MiIsInJvbGUiOiJkb25vciIsImlhdCI6MTc4MzI3MzQxMSwiZXhwIjoxNzgzODc4MjExfQ.hYl-xGfWjX9P_2vhy26AMvy4e8p7tg0tN6Wzcsa5nRc",
+        "user": {
+          "id": "6a4a97c2432e9137196cee62",
+          "name": "QA Admin",
+          "email": "qa.admin.1783273382120@donatehub-test.com",
+          "role": "donor"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/admin-login",
+      "requestBody": {
+        "email": "qa.admin.1783273382120@donatehub-test.com",
+        "password": "QaTestPass123"
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "Admin login successful",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNGE5N2MyNDMyZTkxMzcxOTZjZWU2MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4MzI3MzQxMywiZXhwIjoxNzgzODc4MjEzfQ.R_qQkZDE2sv4cUh1tD6HQ1i40jlVes_c5R60icIFRUA",
+        "user": {
+          "id": "6a4a97c2432e9137196cee62",
+          "name": "QA Admin",
+          "email": "qa.admin.1783273382120@donatehub-test.com",
+          "role": "admin"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/admin/users?page=1&limit=20",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "total": 1,
+        "page": 1,
+        "pages": 1,
+        "users": [
+          {
+            "_id": "6a4a97aa432e9137196cee18",
+            "name": "QA Donor",
+            "email": "qa.donor.1783273382120@donatehub-test.com",
+            "phone": "09171234567",
+            "walletBalance": 50,
+            "totalDonated": 50,
+            "preferredPaymentMethod": null,
+            "isAdmin": false,
+            "role": "donor",
+            "isActive": true,
+            "createdAt": "2026-07-05T17:43:06.471Z",
+            "updatedAt": "2026-07-05T17:43:20.670Z",
+            "__v": 0,
+            "lastLogin": "2026-07-05T17:43:08.493Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "requestBody": null,
+      "status": 200,
+      "response": {
+        "success": true,
+        "user": {
+          "_id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "phone": "09171234567",
+          "walletBalance": 50,
+          "totalDonated": 50,
+          "preferredPaymentMethod": null,
+          "isAdmin": false,
+          "role": "donor",
+          "isActive": true,
+          "createdAt": "2026-07-05T17:43:06.471Z",
+          "updatedAt": "2026-07-05T17:43:20.670Z",
+          "__v": 0,
+          "lastLogin": "2026-07-05T17:43:08.493Z"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/admin/users/6a4a97aa432e9137196cee18/status",
+      "requestBody": {
+        "isActive": false
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "message": "User disabled",
+        "user": {
+          "_id": "6a4a97aa432e9137196cee18",
+          "name": "QA Donor",
+          "email": "qa.donor.1783273382120@donatehub-test.com",
+          "phone": "09171234567",
+          "walletBalance": 50,
+          "totalDonated": 50,
+          "preferredPaymentMethod": null,
+          "isAdmin": false,
+          "role": "donor",
+          "isActive": false,
+          "createdAt": "2026-07-05T17:43:06.471Z",
+          "updatedAt": "2026-07-05T17:43:36.126Z",
+          "__v": 0,
+          "lastLogin": "2026-07-05T17:43:08.493Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/users/profile",
+      "requestBody": null,
+      "status": 403,
+      "response": {
+        "success": false,
+        "message": "Account is deactivated. Please contact the administrator."
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "requestBody": {
+        "email": "qa.donor.1783273382120@donatehub-test.com",
+        "password": "QaTestPass123"
+      },
+      "status": 403,
+      "response": {
+        "success": false,
+        "message": "Account is deactivated. Please contact the administrator."
+      }
+    }
+  ]
+}

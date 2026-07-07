@@ -1,0 +1,94 @@
+classDiagram
+    class User {
+        +ObjectId _id
+        +String name
+        +String email
+        +String phone
+        -String password
+        +Number walletBalance
+        +Number totalDonated
+        +ObjectId preferredPaymentMethod
+        +Boolean isAdmin
+        +String role
+        +Boolean isActive
+        +Date lastLogin
+        +comparePassword(entered) Boolean
+        #hashPassword() void
+    }
+
+    class Donation {
+        +ObjectId _id
+        +ObjectId donorId
+        +String category
+        +Number amount
+        +ObjectId paymentMethodId
+        +String status
+        +String transactionId
+        +String notes
+        +Date donatedAt
+    }
+
+    class Deposit {
+        +ObjectId _id
+        +ObjectId userId
+        +String method
+        +Number amount
+        +String reference
+        +String cardLast4
+        +String status
+        +String transactionId
+        +Mixed paymentGatewayResponse
+        +Date depositedAt
+    }
+
+    class Payment {
+        +ObjectId _id
+        +ObjectId userId
+        +String transactionId
+        +Number amount
+        +String currency
+        +String status
+        +String type
+        +String paymentMethod
+        +Mixed gatewayResponse
+    }
+
+    class PaymentMethod {
+        +ObjectId _id
+        +ObjectId userId
+        +String type
+        +String label
+        +Boolean isDefault
+        +CardDetails cardDetails
+        +WalletDetails walletDetails
+        +BankDetails bankDetails
+        +Boolean isActive
+    }
+
+    class DonateHubAPI {
+        -String token
+        +setToken(token) void
+        +request(endpoint, options) Promise
+        +register(...) Promise
+        +login(email, pass) Promise
+        +createDonation(...) Promise
+        +createDeposit(...) Promise
+        +getAdminStats() Promise
+    }
+
+    class PaymentGateway {
+        +processPayment(details) GatewayResponse
+        +generateTransactionId() String
+    }
+
+    User "1" --> "0..*" Donation : makes
+    User "1" --> "0..*" Deposit : funds via
+    User "1" --> "0..*" Payment : owns ledger
+    User "1" --> "0..*" PaymentMethod : saves
+    User "0..1" --> "0..1" PaymentMethod : prefers
+    Donation "0..*" --> "0..1" PaymentMethod : paid with
+    Donation ..> Payment : recorded as
+    Deposit ..> Payment : recorded as
+    DonateHubAPI ..> User : authenticates
+    Deposit ..> PaymentGateway : processed by
+    Donation ..> PaymentGateway : processed by

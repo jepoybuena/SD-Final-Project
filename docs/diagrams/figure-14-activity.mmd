@@ -1,0 +1,20 @@
+flowchart TD
+    Start([Start]) --> A[Donor opens Deposit page]
+    A --> B{Logged in?}
+    B -- No --> L[Redirect to Login] --> Start
+    B -- Yes --> C[Select method: e-wallet / card / bank]
+    C --> D[Enter amount and details]
+    D --> E{Amount >= $1 and details valid?}
+    E -- No --> D
+    E -- Yes --> F[Review screen]
+    F --> G{Confirm?}
+    G -- No / Back --> C
+    G -- Yes --> H[POST /api/deposits → status pending]
+    H --> I[POST /api/deposits/process]
+    I --> J{Gateway approves?}
+    J -- No --> K[Mark deposit failed] --> N[Show failure, allow retry] --> C
+    J -- Yes --> M[Mark completed, generate transactionId]
+    M --> O[Credit wallet balance]
+    O --> P[Write Payment ledger record]
+    P --> Q[Show success screen with reference]
+    Q --> End([End])
